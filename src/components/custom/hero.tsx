@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/carousel';
 import type { CarouselApi } from '@/components/ui/carousel';
 import {} from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface HeroSlide {
   title: string;
@@ -46,28 +46,7 @@ const heroSlides: HeroSlide[] = [
 ];
 
 export default function Hero() {
-  const [currentSlide, setCurrentSlide] = useState<number>(0);
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
-
-  const handleSlideChange = useCallback((index: number) => {
-    setCurrentSlide(index);
-  }, []);
-
-  useEffect(() => {
-    if (!carouselApi) {
-      return;
-    }
-
-    carouselApi.on('select', () =>
-      handleSlideChange(carouselApi.selectedScrollSnap()),
-    );
-
-    return () => {
-      carouselApi.off('select', () =>
-        handleSlideChange(carouselApi.selectedScrollSnap()),
-      );
-    };
-  }, [carouselApi, handleSlideChange]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -90,7 +69,7 @@ export default function Hero() {
         }}
       >
         <CarouselContent>
-          {heroSlides.map((slide, index) => (
+          {heroSlides.map((slide) => (
             <CarouselItem key={`hero-slide-${slide.title.toLowerCase()}`}>
               <div className="relative h-[600px]">
                 <div
@@ -120,7 +99,7 @@ export default function Hero() {
                       <Button
                         size="lg"
                         variant="outline"
-                        className="text-white border-white hover:bg-white/20"
+                        className="text-white border-white hover:bg-white/40 bg-white/10"
                       >
                         Book Consultation
                       </Button>
