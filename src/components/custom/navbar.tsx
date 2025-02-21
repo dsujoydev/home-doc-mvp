@@ -52,10 +52,12 @@ export function Navbar() {
                     <Heart className="mr-2 h-4 w-4" />
                     Sign up as Patient
                   </DropdownMenuItem>
-                  <DropdownMenuItem className="cursor-pointer">
-                    <Stethoscope className="mr-2 h-4 w-4" />
-                    Sign up as Doctor
-                  </DropdownMenuItem>
+                  <Link href="/doctor-sign-up">
+                    <DropdownMenuItem className="cursor-pointer">
+                      <Stethoscope className="mr-2 h-4 w-4" />
+                      Sign up as Doctor
+                    </DropdownMenuItem>
+                  </Link>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
@@ -78,10 +80,12 @@ export function Navbar() {
                   <Heart className="mr-2 h-4 w-4" />
                   Sign up as Patient
                 </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Stethoscope className="mr-2 h-4 w-4" />
-                  Sign up as Doctor
-                </DropdownMenuItem>
+                <Link href="/doctor-sign-up">
+                  <DropdownMenuItem>
+                    <Stethoscope className="mr-2 h-4 w-4" />
+                    Sign up as Doctor
+                  </DropdownMenuItem>
+                </Link>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
