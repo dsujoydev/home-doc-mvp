@@ -1,5 +1,5 @@
-import { db } from '@/lib/db';
-import { doctorProfiles, users } from '@/lib/db/schema';
+import { db } from '@/db';
+import { doctorProfiles, users } from '@/db/schema';
 import { zValidator } from '@hono/zod-validator';
 import bcrypt from 'bcrypt';
 import { Hono } from 'hono';

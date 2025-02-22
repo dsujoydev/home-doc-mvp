@@ -1,8 +1,8 @@
 import { betterAuth } from 'better-auth';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
-import { db } from '../db';
-import { users } from '../db/schema';
+import { db } from '../../db';
+import { users } from '../../db/schema';
 
 const signInSchema = z.object({
   email: z.string().email(),
