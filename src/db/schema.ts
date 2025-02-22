@@ -1,6 +1,17 @@
 import { boolean, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
 
-export const roleEnum = pgEnum('role', ['general', 'admin', 'superadmin', 'doctor', 'caregiver']);
+export const roleEnum = pgEnum('role', [
+  'general',
+  'admin',
+  'superadmin',
+  'doctor',
+  'caregiver',
+]);
+
+export const timestampFields = {
+  createdAt: timestamp('created_at').notNull(),
+  updatedAt: timestamp('updated_at').notNull(),
+} as const;
 
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
@@ -8,22 +19,20 @@ export const user = pgTable('user', {
   email: text('email').notNull().unique(),
   emailVerified: boolean('email_verified').notNull(),
   image: text('image'),
-  createdAt: timestamp('created_at').notNull(),
-  updatedAt: timestamp('updated_at').notNull(),
   role: roleEnum('role').notNull().default('general'),
+  ...timestampFields,
 });
 
 export const session = pgTable('session', {
   id: text('id').primaryKey(),
   expiresAt: timestamp('expires_at').notNull(),
   token: text('token').notNull().unique(),
-  createdAt: timestamp('created_at').notNull(),
-  updatedAt: timestamp('updated_at').notNull(),
   ipAddress: text('ip_address'),
   userAgent: text('user_agent'),
   userId: text('user_id')
     .notNull()
     .references(() => user.id),
+  ...timestampFields,
 });
 
 export const account = pgTable('account', {
@@ -40,9 +49,8 @@ export const account = pgTable('account', {
   refreshTokenExpiresAt: timestamp('refresh_token_expires_at'),
   scope: text('scope'),
   password: text('password'),
-  createdAt: timestamp('created_at').notNull(),
-  updatedAt: timestamp('updated_at').notNull(),
   role: roleEnum('role').notNull().default('general'),
+  ...timestampFields,
 });
 
 export const verification = pgTable('verification', {
@@ -50,8 +58,7 @@ export const verification = pgTable('verification', {
   identifier: text('identifier').notNull(),
   value: text('value').notNull(),
   expiresAt: timestamp('expires_at').notNull(),
-  createdAt: timestamp('created_at'),
-  updatedAt: timestamp('updated_at'),
+  ...timestampFields,
 });
 
 // export const doctorProfiles = pgTable('doctor_profiles', {
