@@ -26,6 +26,11 @@ export const userSignupSchema = object({
   path: ['confirmPassword'],
 });
 
+export const signInSchema = object({
+  email: getEmailSchema(),
+  password: getPasswordSchema('password'),
+});
+
 // export const doctorSignupSchema = z.object({
 //   email: z.string().email(),
 //   password: z.string().min(6),

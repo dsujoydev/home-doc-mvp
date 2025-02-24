@@ -1,156 +1,156 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import LoadingButton from '@/components/custom/loading-button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { auth } from '@/lib/auth/auth-config';
-import { validateSignIn } from '@/lib/auth/auth-config';
-import { Mail } from 'lucide-react';
+import { authClient } from '@/lib/auth/auth-client';
+import { signInSchema } from '@/validators/auth-schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { toast } from 'sonner';
+import { useForm } from 'react-hook-form';
+import type { z } from 'zod';
 
 export default function SignIn() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  // const { toast } = useToast();
+  const [pendingCredentials, setPendingCredentials] = useState(false);
+  // const [pendingGithub, setPendingGithub] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
+  const form = useForm<z.infer<typeof signInSchema>>({
+    resolver: zodResolver(signInSchema),
+    defaultValues: {
+      email: '',
+      password: '',
+    },
+  });
 
-    try {
-      const validatedData = validateSignIn({ email, password });
-      const result = await auth.signIn('credentials', {
-        email: validatedData.email,
-        password: validatedData.password,
-        redirect: false,
-      });
-
-      if (result?.error) {
-        toast.error(result.error);
-      } else {
-        router.push('/dashboard');
-        toast.success('Signed in successfully');
-      }
-    } catch (error: any) {
-      toast.error(error.message || 'Failed to sign in');
-    } finally {
-      setIsLoading(false);
-    }
+  const handleCredentialsSignIn = async (
+    values: z.infer<typeof signInSchema>,
+  ) => {
+    await authClient.signIn.email(
+      {
+        email: values.email,
+        password: values.password,
+      },
+      {
+        onRequest: () => {
+          setPendingCredentials(true);
+        },
+        onSuccess: async () => {
+          router.push('/successful');
+          router.refresh();
+        },
+        onError: (ctx) => {
+          console.log(ctx);
+          // toast({
+          // 	title: "Something went wrong",
+          // 	description: ctx.error.message ?? "Something went wrong.",
+          // 	variant: "destructive",
+          // });
+        },
+      },
+    );
+    setPendingCredentials(false);
   };
 
-  const handleGoogleSignIn = async () => {
-    try {
-      await auth.signIn('google', {
-        callbackUrl: '/dashboard',
-      });
-    } catch (error: any) {
-      toast.error(error.message || 'Failed to sign in with Google');
-    }
-  };
+  // const handleSignInWithGithub = async () => {
+  // 	await authClient.signIn.social(
+  // 		{
+  // 			provider: "github",
+  // 		},
+  // 		{
+  // 			onRequest: () => {
+  // 				setPendingGithub(true);
+  // 			},
+  // 			onSuccess: async () => {
+  // 				router.push("/");
+  // 				router.refresh();
+  // 			},
+  // 			onError: (ctx: ErrorContext) => {
+  // 				// toast({
+  // 				// 	title: "Something went wrong",
+  // 				// 	description: ctx.error.message ?? "Something went wrong.",
+  // 				// 	variant: "destructive",
+  // 				// });
+  // 			},
+  // 		}
+  // 	);
+  // 	setPendingGithub(false);
+  // };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="flex justify-center">
-          <Mail className="h-12 w-12 text-blue-600" />
-        </div>
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-          Sign in to your account
-        </h2>
-        <p className="mt-2 text-center text-sm text-gray-600">
-          Don't have an account?{' '}
-          <Link href="/sign-up" className="text-blue-600 hover:text-blue-500">
-            Sign up
-          </Link>
-        </p>
-      </div>
-
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <Card className="py-8 px-4 shadow sm:rounded-lg sm:px-10">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <Label htmlFor="email">Email address</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="mt-1"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="mt-1"
-              />
-            </div>
-
-            <div className="flex items-center justify-between">
-              <div className="text-sm">
-                <Link
-                  href="/forgot-password"
-                  className="text-blue-600 hover:text-blue-500"
-                >
-                  Forgot your password?
-                </Link>
-              </div>
-            </div>
-
-            <div>
-              <Button
-                type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700"
-                disabled={isLoading}
-              >
-                {isLoading ? 'Signing in...' : 'Sign in'}
-              </Button>
-            </div>
-          </form>
-
-          <div className="mt-6">
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-300" />
-              </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">
-                  Or continue with
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-6">
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full"
-                onClick={handleGoogleSignIn}
-              >
-                <svg
-                  className="h-5 w-5 mr-2"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path d="M12.545,12.151L12.545,12.151c0,1.054,0.855,1.909,1.909,1.909h3.536c-0.229,1.564-1.12,2.885-2.408,3.736C14.445,18.746,13.272,19.15,12,19.15c-1.272,0-2.445-0.404-3.582-1.354c-1.288-0.851-2.179-2.172-2.408-3.736h3.536c1.054,0,1.909-0.855,1.909-1.909v0c0-1.054-0.855-1.909-1.909-1.909H6.011c0.229-1.564,1.12-2.885,2.408-3.736C9.555,5.254,10.728,4.85,12,4.85c1.272,0,2.445,0.404,3.582,1.354c1.288,0.851,2.179,2.172,2.408,3.736h-3.536C13.4,9.94,12.545,10.795,12.545,12.151z" />
-                </svg>
-                Sign in with Google
-              </Button>
-            </div>
+    <div className="grow flex items-center justify-center p-4">
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-center text-gray-800">
+            Sign In
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form
+              onSubmit={form.handleSubmit(handleCredentialsSignIn)}
+              className="space-y-6"
+            >
+              {['email', 'password'].map((field) => (
+                <FormField
+                  control={form.control}
+                  key={field}
+                  name={field as keyof z.infer<typeof signInSchema>}
+                  render={({ field: fieldProps }) => (
+                    <FormItem>
+                      <FormLabel>
+                        {field.charAt(0).toUpperCase() + field.slice(1)}
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          type={field === 'password' ? 'password' : 'email'}
+                          placeholder={`Enter your ${field}`}
+                          {...fieldProps}
+                          autoComplete={
+                            field === 'password' ? 'current-password' : 'email'
+                          }
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              ))}
+              <LoadingButton pending={pendingCredentials}>
+                Sign in
+              </LoadingButton>
+            </form>
+          </Form>
+          {/* <div className="mt-4">
+						<LoadingButton
+							pending={pendingGithub}
+							onClick={handleSignInWithGithub}
+						>
+							<GithubIcon className="w-4 h-4 mr-2" />
+							Continue with GitHub
+						</LoadingButton>
+					</div> */}
+          <div className="mt-4 text-center text-sm">
+            <Link
+              href="/forgot-password"
+              className="text-primary hover:underline"
+            >
+              Forgot password?
+            </Link>
           </div>
-        </Card>
-      </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
