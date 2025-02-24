@@ -16,6 +16,7 @@ import {
   Syringe,
   Users,
 } from 'lucide-react';
+import Link from 'next/link';
 import type React from 'react';
 
 interface Service {
@@ -24,6 +25,7 @@ interface Service {
   description: string;
   icon: React.ReactNode;
   services?: string[];
+  link?: string;
 }
 
 const services: Service[] = [
@@ -59,6 +61,7 @@ const services: Service[] = [
       'Blood pressure, sugar level, and heart rate checkups',
       'Detailed health reports provided',
     ],
+    link: 'https://www.whatsapp.com/product/28471854929128385/8801619700226/?app_absent=0',
   },
   {
     id: 4,
@@ -115,9 +118,11 @@ export function ServicesCard() {
             </ul>
           </CardContent>
           <CardFooter>
-            <Button className="w-full">
-              <Phone className="mr-2 h-4 w-4" /> Contact Us
-            </Button>
+            <Link href={service.link ?? '#'}>
+              <Button className="w-full">
+                <Phone className="mr-2 h-4 w-4" /> Contact Us
+              </Button>
+            </Link>
           </CardFooter>
         </Card>
       ))}

@@ -1,136 +1,129 @@
 'use client';
 
-import { Mail } from 'lucide-react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import LoadingButton from '@/components/custom/loading-button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { validateSignUp } from '@/lib/auth/auth';
-import { signupUser } from '@/lib/actions/auth';
-import { toast } from 'sonner';
+
+import Link from 'next/link';
+
+import { authClient } from '@/lib/auth/auth-client';
+import { userSignupSchema } from '@/validators/auth';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import type { z } from 'zod';
+// import { useToast } from "@/hooks/use-toast";
 
 export default function SignUp() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
+  const [pending, setPending] = useState(false);
+  // const { toast } = useToast();
+
+  const form = useForm<z.infer<typeof userSignupSchema>>({
+    resolver: zodResolver(userSignupSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
+    },
   });
-  const [isLoading, setIsLoading] = useState(false);
-  const router = useRouter();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-
-    try {
-      const validatedData = validateSignUp(formData);
-      await signupUser({
-        ...validatedData,
-        role: 'general',
-      });
-
-      toast.success('Account created successfully');
-      router.push('/sign-in');
-    } catch (error: any) {
-      toast.error(error.message || 'Failed to create account');
-    } finally {
-      setIsLoading(false);
-    }
+  const onSubmit = async (values: z.infer<typeof userSignupSchema>) => {
+    await authClient.signUp.email(
+      {
+        email: values.email,
+        password: values.password,
+        name: values.name,
+        // role: "admin",
+        // emailVerified: false,
+        // role: 'general',
+      },
+      {
+        onRequest: () => {
+          setPending(true);
+        },
+        onSuccess: () => {
+          // toast({
+          // 	title: "Account created",
+          // 	description:
+          // 		"Your account has been created. Check your email for a verification link.",
+          // });
+          console.log({
+            title: 'Account created',
+            description:
+              'Your account has been created. Check your email for a verification link.',
+          });
+        },
+        onError: (ctx) => {
+          console.log('error', ctx);
+          // toast({
+          // 	title: "Something went wrong",
+          // 	description: ctx.error.message ?? "Something went wrong.",
+          // });
+        },
+      },
+    );
+    setPending(false);
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="flex justify-center">
-          <Mail className="h-12 w-12 text-blue-600" />
-        </div>
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-          Create your account
-        </h2>
-        <p className="mt-2 text-center text-sm text-gray-600">
-          Already have an account?{' '}
-          <Link href="/sign-in" className="text-blue-600 hover:text-blue-500">
-            Sign in
-          </Link>
-        </p>
-      </div>
-
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <Card className="py-8 px-4 shadow sm:rounded-lg sm:px-10">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <Label htmlFor="name">Full Name</Label>
-              <Input
-                id="name"
-                name="name"
-                type="text"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                className="mt-1"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="email">Email address</Label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                className="mt-1"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                name="password"
-                type="password"
-                value={formData.password}
-                onChange={handleChange}
-                required
-                className="mt-1"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="confirmPassword">Confirm Password</Label>
-              <Input
-                id="confirmPassword"
-                name="confirmPassword"
-                type="password"
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                required
-                className="mt-1"
-              />
-            </div>
-
-            <div>
-              <Button
-                type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700"
-                disabled={isLoading}
-              >
-                {isLoading ? 'Creating account...' : 'Sign up'}
-              </Button>
-            </div>
-          </form>
-        </Card>
-      </div>
+    <div className="grow flex items-center justify-center p-4">
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle className="text-3xl font-bold text-center text-gray-800">
+            Create Account
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              {['name', 'email', 'password', 'confirmPassword'].map((field) => (
+                <FormField
+                  control={form.control}
+                  key={field}
+                  name={field as keyof z.infer<typeof userSignupSchema>}
+                  render={({ field: fieldProps }) => (
+                    <FormItem>
+                      <FormLabel>
+                        {field.charAt(0).toUpperCase() + field.slice(1)}
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          type={
+                            field.includes('password')
+                              ? 'password'
+                              : field === 'email'
+                                ? 'email'
+                                : 'text'
+                          }
+                          placeholder={`Enter your ${field}`}
+                          {...fieldProps}
+                          autoComplete="off"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              ))}
+              <LoadingButton pending={pending}>Sign up</LoadingButton>
+            </form>
+          </Form>
+          <div className="mt-4 text-center text-sm">
+            <Link href="/sign-in" className="text-primary hover:underline">
+              Already have an account? Sign in
+            </Link>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

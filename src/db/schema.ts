@@ -18,8 +18,8 @@ export const user = pgTable('user', {
   name: text('name').notNull(),
   email: text('email').notNull().unique(),
   emailVerified: boolean('email_verified').notNull(),
-  image: text('image'),
-  role: roleEnum('role').notNull().default('general'),
+  // image: text('image'),
+  // role: roleEnum('role').notNull().default('general'),
   ...timestampFields,
 });
 
@@ -49,7 +49,7 @@ export const account = pgTable('account', {
   refreshTokenExpiresAt: timestamp('refresh_token_expires_at'),
   scope: text('scope'),
   password: text('password'),
-  role: roleEnum('role').notNull().default('general'),
+  // role: roleEnum('role').notNull().default('general'),
   ...timestampFields,
 });
 
