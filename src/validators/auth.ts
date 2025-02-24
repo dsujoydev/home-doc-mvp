@@ -20,12 +20,7 @@ export const userSignupSchema = object({
   email: getEmailSchema(),
   password: getPasswordSchema('password'),
   confirmPassword: getPasswordSchema('confirmPassword'),
-  // role: string({ required_error: 'Role is required' }).refine(
-  //   (val) => ['admin', 'doctor', 'general'].includes(val),
-  //   {
-  //     message: 'Invalid role type',
-  //   },
-  // ),
+  // role: string(),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ['confirmPassword'],

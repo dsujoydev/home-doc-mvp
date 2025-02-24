@@ -42,7 +42,7 @@ export default function SignUp() {
         email: values.email,
         password: values.password,
         name: values.name,
-        // role: "admin",
+        // role: 'general',  // Changed from 'admin' to 'general' to match enum
         // emailVerified: false,
         // role: 'general',
       },

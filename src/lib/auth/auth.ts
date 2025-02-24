@@ -30,7 +30,7 @@ export const auth = betterAuth({
       account: account,
       verification: verification,
     },
-    usePlural: true,
+    usePlural: false,
   }),
 
   session: {
@@ -46,8 +46,8 @@ export const auth = betterAuth({
 
   plugins: [
     admin({
-      // defaultRole: ROLES.USER,
-      // adminRole: ROLES.ADMIN,
+      defaultRole: ROLES.USER,
+      adminRole: ROLES.ADMIN,
       impersonationSessionDuration: 60 * 60 * 24 * 7,
     }),
     openAPI(),
@@ -56,6 +56,16 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: false,
+  },
+
+  user: {
+    additionalFields: {
+      role: {
+        type: 'string',
+        values: Object.values(ROLES),
+        default: ROLES.USER,
+      },
+    },
   },
   // emailVerification: {
   //   sendOnSignUp: true,

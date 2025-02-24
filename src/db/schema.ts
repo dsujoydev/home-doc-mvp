@@ -19,7 +19,7 @@ export const user = pgTable('user', {
   email: text('email').notNull().unique(),
   emailVerified: boolean('email_verified').notNull(),
   // image: text('image'),
-  // role: roleEnum('role').notNull().default('general'),
+  role: roleEnum('role').notNull().default('general'),
   ...timestampFields,
 });
 

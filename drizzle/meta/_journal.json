@@ -15,6 +15,13 @@
       "when": 1740392820145,
       "tag": "0001_ambiguous_groot",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1740409499848,
+      "tag": "0002_pale_virginia_dare",
+      "breakpoints": true
     }
   ]
 }
