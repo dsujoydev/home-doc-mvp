@@ -15,7 +15,7 @@ import { Input } from '@/components/ui/input';
 import Link from 'next/link';
 
 import { authClient } from '@/lib/auth/auth-client';
-import { userSignupSchema } from '@/validators/auth';
+import { userSignupSchema } from '@/validators/auth-schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';

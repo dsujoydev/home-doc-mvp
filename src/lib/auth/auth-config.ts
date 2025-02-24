@@ -6,7 +6,7 @@ import {
   session as sessionDb,
   user as userDb,
   verification,
-} from '../.././db/schema';
+} from '../../db/schema';
 
 import { sendEmail } from '@/actions/send-email';
 // plugins

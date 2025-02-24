@@ -1,15 +1,15 @@
 'use client';
 
-import { Mail } from 'lucide-react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { auth } from '@/lib/auth/auth';
-import { validateSignIn } from '@/lib/auth/auth';
+import { auth } from '@/lib/auth/auth-config';
+import { validateSignIn } from '@/lib/auth/auth-config';
+import { Mail } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { toast } from 'sonner';
 
 export default function SignIn() {
@@ -21,7 +21,7 @@ export default function SignIn() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    
+
     try {
       const validatedData = validateSignIn({ email, password });
       const result = await auth.signIn('credentials', {
