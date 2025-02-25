@@ -7,10 +7,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Heart, Menu, Stethoscope, UserPlus } from 'lucide-react';
+import { useAuth } from '@/hooks/use-auth';
+import { Heart, LogOut, Menu, Stethoscope, User, UserPlus } from 'lucide-react';
 import Link from 'next/link';
 
 export function Navbar() {
+  const { user, signOut } = useAuth();
   return (
     <nav className="border-b bg-white/75 backdrop-blur-lg fixed w-full z-10">
       <div className="container mx-auto px-4">
@@ -39,27 +41,53 @@ export function Navbar() {
               About
             </Link>
             <div className="flex items-center space-x-2">
-              <Button variant="ghost">Sign In</Button>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button>
-                    <UserPlus className="mr-2 h-4 w-4" />
-                    Sign Up
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-48">
-                  <DropdownMenuItem className="cursor-pointer">
-                    <Heart className="mr-2 h-4 w-4" />
-                    Sign up as Patient
-                  </DropdownMenuItem>
-                  <Link href="/doctor-sign-up">
-                    <DropdownMenuItem className="cursor-pointer">
-                      <Stethoscope className="mr-2 h-4 w-4" />
-                      Sign up as Doctor
+              {user ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost">
+                      <User className="mr-2 h-4 w-4" />
+                      {user.name}
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-48">
+                    <DropdownMenuItem
+                      onClick={() => signOut()}
+                      className="cursor-pointer"
+                    >
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Logout
                     </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <>
+                  <Link href="/sign-in">
+                    <Button variant="ghost">Sign In</Button>
                   </Link>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button>
+                        <UserPlus className="mr-2 h-4 w-4" />
+                        Sign Up
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-48">
+                      <Link href="/sign-up">
+                        <DropdownMenuItem className="cursor-pointer">
+                          <Heart className="mr-2 h-4 w-4" />
+                          Sign up as Patient
+                        </DropdownMenuItem>
+                      </Link>
+                      <Link href="/doctor-sign-up">
+                        <DropdownMenuItem className="cursor-pointer">
+                          <Stethoscope className="mr-2 h-4 w-4" />
+                          Sign up as Doctor
+                        </DropdownMenuItem>
+                      </Link>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </>
+              )}
             </div>
           </div>
 
@@ -75,17 +103,30 @@ export function Navbar() {
                 <DropdownMenuItem>Find Doctor</DropdownMenuItem>
                 <DropdownMenuItem>Services</DropdownMenuItem>
                 <DropdownMenuItem>About</DropdownMenuItem>
-                <DropdownMenuItem>Sign In</DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Heart className="mr-2 h-4 w-4" />
-                  Sign up as Patient
-                </DropdownMenuItem>
-                <Link href="/doctor-sign-up">
-                  <DropdownMenuItem>
-                    <Stethoscope className="mr-2 h-4 w-4" />
-                    Sign up as Doctor
+                {user ? (
+                  <DropdownMenuItem onClick={() => signOut()}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Logout
                   </DropdownMenuItem>
-                </Link>
+                ) : (
+                  <>
+                    <Link href="/sign-in">
+                      <DropdownMenuItem>Sign In</DropdownMenuItem>
+                    </Link>
+                    <Link href="/sign-up">
+                      <DropdownMenuItem>
+                        <Heart className="mr-2 h-4 w-4" />
+                        Sign up as Patient
+                      </DropdownMenuItem>
+                    </Link>
+                    <Link href="/doctor-sign-up">
+                      <DropdownMenuItem>
+                        <Stethoscope className="mr-2 h-4 w-4" />
+                        Sign up as Doctor
+                      </DropdownMenuItem>
+                    </Link>
+                  </>
+                )}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
