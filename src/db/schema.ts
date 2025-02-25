@@ -1,4 +1,12 @@
-import { boolean, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import {
+  boolean,
+  integer,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from 'drizzle-orm/pg-core';
 
 export const roleEnum = pgEnum('role', [
   'general',
@@ -61,17 +69,18 @@ export const verification = pgTable('verification', {
   ...timestampFields,
 });
 
-// export const doctorProfiles = pgTable('doctor_profiles', {
-//   id: uuid('id').defaultRandom().primaryKey(),
-//   userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }).notNull(),
-//   specialization: text('specialization').notNull(),
-//   licenseNumber: text('license_number').notNull().unique(),
-//   hospital: text('hospital').notNull(),
-//   experience: integer('experience').notNull().check(sql`experience >= 0`),
-//   phone: text('phone').notNull(),
-//   createdAt: timestamp('created_at').default(sql`now()`),
-//   updatedAt: timestamp('updated_at').default(sql`now()`)
-// });
+export const doctorProfiles = pgTable('doctor_profiles', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: text('user_id')
+    .references(() => user.id, { onDelete: 'cascade' })
+    .notNull(),
+  specialization: text('specialization').notNull(),
+  licenseNumber: text('license_number').notNull().unique(),
+  hospital: text('hospital').notNull(),
+  experience: integer('experience').notNull().default(0),
+  phone: text('phone').notNull(),
+  ...timestampFields,
+});
 
 // export type User = typeof users.$inferSelect;
 // export type NewUser = typeof users.$inferInsert;

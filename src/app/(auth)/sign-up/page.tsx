@@ -25,6 +25,7 @@ import type { z } from 'zod';
 export default function SignUp() {
   const [pending, setPending] = useState(false);
   // const { toast } = useToast();
+  // const router = useRouter();
 
   const form = useForm<z.infer<typeof userSignupSchema>>({
     resolver: zodResolver(userSignupSchema),
@@ -56,6 +57,8 @@ export default function SignUp() {
           // 	description:
           // 		"Your account has been created. Check your email for a verification link.",
           // });
+          // router.push('/successful');
+          // router.refresh();
           console.log({
             title: 'Account created',
             description:

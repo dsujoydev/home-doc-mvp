@@ -1,36 +1,101 @@
-"use client";
+'use client';
 
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { ChevronLeft, ChevronRight, Stethoscope, User, Briefcase, Lock } from "lucide-react";
-import Link from "next/link";
-import { useState } from "react";
+} from '@/components/ui/select';
+import { doctorSignupSchema } from '@/validators/doctor-schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  Briefcase,
+  ChevronLeft,
+  ChevronRight,
+  Lock,
+  Stethoscope,
+  User,
+} from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import type { z } from 'zod';
 
 const departments = [
-  "Cardiology",
-  "Dermatology",
-  "Neurology",
-  "Orthopedics",
-  "Pediatrics",
-  "Psychiatry",
-  "General Medicine",
-  "Dentistry",
-  "ENT",
-  "Ophthalmology"
+  'Cardiology',
+  'Dermatology',
+  'Neurology',
+  'Orthopedics',
+  'Pediatrics',
+  'Psychiatry',
+  'General Medicine',
+  'Dentistry',
+  'ENT',
+  'Ophthalmology',
 ];
 
 export default function DoctorSignUp() {
+  const router = useRouter();
   const [step, setStep] = useState(1);
+  const [pending, setPending] = useState(false);
   const totalSteps = 3;
+
+  const form = useForm<z.infer<typeof doctorSignupSchema>>({
+    resolver: zodResolver(doctorSignupSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      phone: '',
+      specialization: '',
+      licenseNumber: '',
+      hospital: '',
+      experience: 0,
+      password: '',
+      confirmPassword: '',
+    },
+    mode: 'onChange',
+  });
+
+  const onSubmit = async (values: z.infer<typeof doctorSignupSchema>) => {
+    try {
+      setPending(true);
+      const payload = {
+        email: values.email,
+        password: values.password,
+        name: values.name,
+        role: 'doctor',
+        specialization: values.specialization,
+        licenseNumber: values.licenseNumber,
+        hospital: values.hospital,
+        experience: values.experience,
+        phone: values.phone,
+      };
+      const response = await fetch('/api/doctor/signup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      const text = await response.text();
+      const result = text ? JSON.parse(text) : {};
+      if (!response.ok) {
+        throw new Error(result.error || 'Signup failed');
+      }
+      console.log('Signup successful', result);
+      router.push('/successful');
+    } catch (error) {
+      console.error('Signup error', error);
+    } finally {
+      setPending(false);
+    }
+  };
 
   const nextStep = () => setStep(Math.min(step + 1, totalSteps));
   const prevStep = () => setStep(Math.max(step - 1, 1));
@@ -45,8 +110,11 @@ export default function DoctorSignUp() {
           Create your doctor account
         </h2>
         <p className="mt-2 text-center text-sm text-gray-600">
-          Already have an account?{" "}
-          <Link href="/auth/doctor/signin" className="text-blue-600 hover:text-blue-500">
+          Already have an account?{' '}
+          <Link
+            href="/auth/doctor/signin"
+            className="text-blue-600 hover:text-blue-500"
+          >
             Sign in
           </Link>
         </p>
@@ -57,16 +125,16 @@ export default function DoctorSignUp() {
         <div className="mb-8">
           <div className="flex justify-between items-center">
             {[
-              { step: 1, icon: User, label: "Personal" },
-              { step: 2, icon: Briefcase, label: "Professional" },
-              { step: 3, icon: Lock, label: "Security" },
+              { step: 1, icon: User, label: 'Personal' },
+              { step: 2, icon: Briefcase, label: 'Professional' },
+              { step: 3, icon: Lock, label: 'Security' },
             ].map(({ step: stepNumber, icon: Icon, label }) => (
               <div key={stepNumber} className="flex flex-col items-center">
                 <div
                   className={`w-10 h-10 rounded-full flex items-center justify-center ${
                     step >= stepNumber
-                      ? "bg-blue-600 text-white"
-                      : "bg-gray-200 text-gray-500"
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-gray-200 text-gray-500'
                   }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -76,24 +144,27 @@ export default function DoctorSignUp() {
             ))}
           </div>
           <div className="mt-4 flex justify-between">
-            <div className={`h-1 flex-1 mx-2 ${step >= 2 ? "bg-blue-600" : "bg-gray-200"}`} />
-            <div className={`h-1 flex-1 mx-2 ${step >= 3 ? "bg-blue-600" : "bg-gray-200"}`} />
+            <div
+              className={`h-1 flex-1 mx-2 ${step >= 2 ? 'bg-blue-600' : 'bg-gray-200'}`}
+            />
+            <div
+              className={`h-1 flex-1 mx-2 ${step >= 3 ? 'bg-blue-600' : 'bg-gray-200'}`}
+            />
           </div>
         </div>
 
         <Card className="py-8 px-4 shadow sm:rounded-lg sm:px-10">
-          <form className="space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             {step === 1 && (
               <>
                 <div>
                   <Label htmlFor="name">Full Name</Label>
                   <Input
                     id="name"
-                    name="name"
                     type="text"
                     autoComplete="name"
-                    required
                     className="mt-1"
+                    {...form.register('name')}
                   />
                 </div>
 
@@ -101,11 +172,10 @@ export default function DoctorSignUp() {
                   <Label htmlFor="email">Email address</Label>
                   <Input
                     id="email"
-                    name="email"
                     type="email"
                     autoComplete="email"
-                    required
                     className="mt-1"
+                    {...form.register('email')}
                   />
                 </div>
 
@@ -113,11 +183,10 @@ export default function DoctorSignUp() {
                   <Label htmlFor="phone">Phone Number</Label>
                   <Input
                     id="phone"
-                    name="phone"
                     type="tel"
                     autoComplete="tel"
-                    required
                     className="mt-1"
+                    {...form.register('phone')}
                   />
                 </div>
               </>
@@ -127,7 +196,11 @@ export default function DoctorSignUp() {
               <>
                 <div>
                   <Label htmlFor="department">Specialization</Label>
-                  <Select>
+                  <Select
+                    onValueChange={(value) =>
+                      form.setValue('specialization', value)
+                    }
+                  >
                     <SelectTrigger className="mt-1">
                       <SelectValue placeholder="Select specialization" />
                     </SelectTrigger>
@@ -145,10 +218,9 @@ export default function DoctorSignUp() {
                   <Label htmlFor="license">Medical License Number</Label>
                   <Input
                     id="license"
-                    name="license"
                     type="text"
-                    required
                     className="mt-1"
+                    {...form.register('licenseNumber')}
                   />
                 </div>
 
@@ -156,10 +228,9 @@ export default function DoctorSignUp() {
                   <Label htmlFor="hospital">Hospital/Clinic</Label>
                   <Input
                     id="hospital"
-                    name="hospital"
                     type="text"
-                    required
                     className="mt-1"
+                    {...form.register('hospital')}
                   />
                 </div>
 
@@ -167,11 +238,10 @@ export default function DoctorSignUp() {
                   <Label htmlFor="experience">Years of Experience</Label>
                   <Input
                     id="experience"
-                    name="experience"
                     type="number"
                     min="0"
-                    required
                     className="mt-1"
+                    {...form.register('experience', { valueAsNumber: true })}
                   />
                 </div>
               </>
@@ -183,11 +253,10 @@ export default function DoctorSignUp() {
                   <Label htmlFor="password">Password</Label>
                   <Input
                     id="password"
-                    name="password"
                     type="password"
                     autoComplete="new-password"
-                    required
                     className="mt-1"
+                    {...form.register('password')}
                   />
                 </div>
 
@@ -195,11 +264,10 @@ export default function DoctorSignUp() {
                   <Label htmlFor="confirmPassword">Confirm Password</Label>
                   <Input
                     id="confirmPassword"
-                    name="confirmPassword"
                     type="password"
                     autoComplete="new-password"
-                    required
                     className="mt-1"
+                    {...form.register('confirmPassword')}
                   />
                 </div>
               </>
@@ -217,7 +285,7 @@ export default function DoctorSignUp() {
                   Back
                 </Button>
               )}
-              
+
               {step < totalSteps ? (
                 <Button
                   type="button"
@@ -231,8 +299,9 @@ export default function DoctorSignUp() {
                 <Button
                   type="submit"
                   className="flex-1 bg-blue-600 hover:bg-blue-700"
+                  disabled={pending}
                 >
-                  Create Account
+                  {pending ? 'Creating Account...' : 'Create Account'}
                 </Button>
               )}
             </div>
