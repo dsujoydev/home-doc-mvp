@@ -9,16 +9,10 @@ const publicRoutes = [
   '/sign-up',
   '/doctor-sign-up',
   '/email-verified',
+  '/successful',
 ];
 
-// Routes that require specific roles
-const roleProtectedRoutes = {
-  '/doctor': [ROLES.DOCTOR],
-  '/admin': [ROLES.ADMIN, ROLES.SUPERADMIN],
-  '/caregiver': [ROLES.CAREGIVER],
-};
-
-// Role-specific dashboard routes
+// Role-specific dashboard routes for redirects
 const dashboardRoutes = {
   [ROLES.USER]: '/',
   [ROLES.DOCTOR]: '/doctor/dashboard',
@@ -27,62 +21,61 @@ const dashboardRoutes = {
   [ROLES.CAREGIVER]: '/caregiver/dashboard',
 };
 
+// Role-based route protection
+const protectedRoutes = {
+  '/doctor': [ROLES.DOCTOR],
+  '/admin': [ROLES.ADMIN, ROLES.SUPERADMIN],
+  '/caregiver': [ROLES.CAREGIVER],
+};
+
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
-  // Allow API routes to pass through without authentication check
+  // Allow API routes to pass through
   if (pathname.startsWith('/api')) {
     return NextResponse.next();
   }
 
-  // Check if the current route is a public route (always accessible)
+  const session = await authClient.getSession();
+  const isAuthenticated = !!session;
+  const userRole = session?.data?.user?.role as
+    | keyof typeof dashboardRoutes
+    | undefined;
+
+  // Handle public routes
   const isPublicRoute = publicRoutes.some((route) => pathname === route);
   if (isPublicRoute) {
+    // If authenticated user tries to access public routes, redirect to their dashboard
+    if (isAuthenticated && userRole) {
+      return NextResponse.redirect(
+        new URL(dashboardRoutes[userRole], request.url),
+      );
+    }
     return NextResponse.next();
   }
 
-  // For protected routes, check authentication
-  const session = await authClient.getSession();
-
-  // If not authenticated and trying to access a protected route, redirect to sign-in
-  if (!session) {
-    // Don't redirect for public routes
-    if (isPublicRoute) {
-      return NextResponse.next();
-    }
-
-    // Redirect to sign-in for protected routes
+  // Require authentication for all other routes
+  if (!isAuthenticated) {
     const searchParams = new URLSearchParams({ callbackUrl: pathname });
     return NextResponse.redirect(
       new URL(`/sign-in?${searchParams}`, request.url),
     );
   }
 
-  // User is authenticated - check role-based access
-  const userRole = session.data?.user.role as keyof typeof dashboardRoutes;
-
-  // Check if user is trying to access a role-protected route they don't have access to
-  for (const [routePrefix, allowedRoles] of Object.entries(
-    roleProtectedRoutes,
-  )) {
+  // Handle role-based access for protected routes
+  for (const [routePrefix, allowedRoles] of Object.entries(protectedRoutes)) {
     if (
       pathname.startsWith(routePrefix) &&
+      userRole &&
       !allowedRoles.includes(userRole as ROLES)
     ) {
-      // Redirect to appropriate dashboard based on role
+      // Redirect to appropriate dashboard based on user's role
       return NextResponse.redirect(
         new URL(dashboardRoutes[userRole], request.url),
       );
     }
   }
 
-  // If user is authenticated and trying to access sign-in/sign-up pages, redirect to their dashboard
-  if (isPublicRoute) {
-    const redirectUrl = dashboardRoutes[userRole] || '/';
-    return NextResponse.redirect(new URL(redirectUrl, request.url));
-  }
-
-  // Allow authenticated users to access routes appropriate for their role
   return NextResponse.next();
 }
 

@@ -13,6 +13,7 @@ export interface User {
 
 export function useAuth() {
   const [user, setUser] = useState<User | null>(null);
+  console.log(user);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
