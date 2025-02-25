@@ -68,8 +68,8 @@ export default function DoctorSignUp() {
       const payload = {
         email: values.email,
         password: values.password,
+        confirmPassword: values.confirmPassword,
         name: values.name,
-        role: 'doctor',
         specialization: values.specialization,
         licenseNumber: values.licenseNumber,
         hospital: values.hospital,
@@ -83,15 +83,16 @@ export default function DoctorSignUp() {
         },
         body: JSON.stringify(payload),
       });
-      const text = await response.text();
-      const result = text ? JSON.parse(text) : {};
+      const result = await response.json();
+
       if (!response.ok) {
         throw new Error(result.error || 'Signup failed');
       }
+
       console.log('Signup successful', result);
-      router.push('/successful');
-    } catch (error) {
-      console.error('Signup error', error);
+      router.push('/auth/verification'); // Changed redirect to verification page
+    } catch (error: any) {
+      console.error('Signup error:', error.message);
     } finally {
       setPending(false);
     }

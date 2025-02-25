@@ -20,6 +20,7 @@ doctorRoutes.post('/signup', async (c) => {
       email: values.email,
       password: values.password,
       name: values.name,
+      // role: 'doctor',
     });
 
     if (error) {
@@ -41,12 +42,17 @@ doctorRoutes.post('/signup', async (c) => {
     });
 
     return c.json(
-      { success: true, message: 'Doctor account created successfully' },
+      {
+        success: true,
+        message: 'Doctor account created successfully',
+        user: data.user,
+      },
       201,
     );
   } catch (err) {
+    console.error('Doctor signup error:', err);
     if (err instanceof Error) {
-      return c.json({ success: false, error: err.message }, 500);
+      return c.json({ success: false, error: err.message }, 400);
     }
     return c.json({ success: false, error: 'An unknown error occurred' }, 500);
   }

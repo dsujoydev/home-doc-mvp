@@ -26,7 +26,7 @@ app.on(['POST', 'GET'], '/auth/**', (c) => {
 // app.use('*', authMiddleware);
 
 // Mount doctor routes
-app.route('/api/doctor', doctorRoutes);
+app.route('/doctor', doctorRoutes);  // Changed from '/api/doctor' to '/doctor'
 
 // Test route
 // app.get('/hello', (c) => {
