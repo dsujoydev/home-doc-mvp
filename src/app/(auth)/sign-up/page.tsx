@@ -14,17 +14,17 @@ import { Input } from '@/components/ui/input';
 
 import Link from 'next/link';
 
+import { useToast } from '@/hooks/use-toast';
 import { authClient } from '@/lib/auth/auth-client';
 import { userSignupSchema } from '@/validators/auth-schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import type { z } from 'zod';
-// import { useToast } from "@/hooks/use-toast";
 
 export default function SignUp() {
   const [pending, setPending] = useState(false);
-  // const { toast } = useToast();
+  const { toast } = useToast();
   // const router = useRouter();
 
   const form = useForm<z.infer<typeof userSignupSchema>>({
@@ -43,34 +43,19 @@ export default function SignUp() {
         email: values.email,
         password: values.password,
         name: values.name,
-        // role: 'general',  // Changed from 'admin' to 'general' to match enum
-        // emailVerified: false,
-        // role: 'general',
       },
       {
         onRequest: () => {
           setPending(true);
         },
         onSuccess: () => {
-          // toast({
-          // 	title: "Account created",
-          // 	description:
-          // 		"Your account has been created. Check your email for a verification link.",
-          // });
-          // router.push('/successful');
-          // router.refresh();
-          console.log({
-            title: 'Account created',
-            description:
-              'Your account has been created. Check your email for a verification link.',
-          });
+          toast.success(
+            'Your account has been created. Check your email for a verification link.',
+          );
         },
         onError: (ctx) => {
           console.log('error', ctx);
-          // toast({
-          // 	title: "Something went wrong",
-          // 	description: ctx.error.message ?? "Something went wrong.",
-          // });
+          toast.error(ctx.error.message ?? 'Something went wrong.');
         },
       },
     );

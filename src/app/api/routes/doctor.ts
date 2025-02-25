@@ -1,7 +1,8 @@
 import { db } from '@/db';
-import { doctorProfiles } from '@/db/schema';
+import { doctorProfiles, user } from '@/db/schema';
 import { authClient } from '@/lib/auth/auth-client';
 import { doctorSignupSchema } from '@/validators/doctor-schemas';
+import { eq } from 'drizzle-orm';
 import { Hono } from 'hono';
 // import { z } from 'zod';
 // import { authMiddleware } from '@/middlewares/auth';
@@ -29,6 +30,7 @@ doctorRoutes.post('/signup', async (c) => {
 
     const userId = data.user.id;
 
+    await db.update(user).set({ role: 'doctor' }).where(eq(user.id, userId));
     // Insert doctor profile into database
     await db.insert(doctorProfiles).values({
       userId,

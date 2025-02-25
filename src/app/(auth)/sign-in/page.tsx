@@ -11,6 +11,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { useToast } from '@/hooks/use-toast';
 import { authClient } from '@/lib/auth/auth-client';
 import { signInSchema } from '@/validators/auth-schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -22,7 +23,7 @@ import type { z } from 'zod';
 
 export default function SignIn() {
   const router = useRouter();
-  // const { toast } = useToast();
+  const { toast } = useToast();
   const [pendingCredentials, setPendingCredentials] = useState(false);
   // const [pendingGithub, setPendingGithub] = useState(false);
 
@@ -49,14 +50,11 @@ export default function SignIn() {
         onSuccess: async () => {
           router.push('/successful');
           router.refresh();
+          toast.success('Signin successful');
         },
         onError: (ctx) => {
           console.log(ctx);
-          // toast({
-          // 	title: "Something went wrong",
-          // 	description: ctx.error.message ?? "Something went wrong.",
-          // 	variant: "destructive",
-          // });
+          toast.error(ctx.error.message ?? 'Something went wrong.');
         },
       },
     );

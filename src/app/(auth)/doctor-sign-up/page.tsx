@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
 import { doctorSignupSchema } from '@/validators/doctor-schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -41,6 +42,7 @@ const departments = [
 ];
 
 export default function DoctorSignUp() {
+  const toast = useToast();
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [pending, setPending] = useState(false);
@@ -88,7 +90,7 @@ export default function DoctorSignUp() {
       if (!response.ok) {
         throw new Error(result.error || 'Signup failed');
       }
-
+      // toast.success('Signup successful');
       console.log('Signup successful', result);
       router.push('/auth/verification'); // Changed redirect to verification page
     } catch (error: any) {
