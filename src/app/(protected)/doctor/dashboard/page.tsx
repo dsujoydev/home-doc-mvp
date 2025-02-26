@@ -1,70 +1,82 @@
-'use client';
-
+import { Overview } from '@/components/custom/doctor/overview';
+import { RecentAppointments } from '@/components/custom/doctor/recent-appointments';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Activity, Calendar, Clock, Users } from 'lucide-react';
 
-interface DoctorStats {
-  totalPatients: number;
-  totalAppointments: number;
-  upcomingAppointments: number;
-}
-
-export default function DoctorDashboard() {
-  const stats: DoctorStats = {
-    totalPatients: 0,
-    totalAppointments: 0,
-    upcomingAppointments: 0,
-  };
-
+export default function DashboardPage() {
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Dashboard</h1>
-
-      <div className="grid gap-4 md:grid-cols-3">
+    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
+      <div className="flex items-center justify-between space-y-2">
+        <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
-          <CardHeader>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               Total Patients
             </CardTitle>
+            <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{stats.totalPatients}</div>
+            <div className="text-2xl font-bold">245</div>
+            <p className="text-xs text-muted-foreground">+4 from last month</p>
           </CardContent>
         </Card>
-
         <Card>
-          <CardHeader>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Appointments
+              Appointments Today
             </CardTitle>
+            <Calendar className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{stats.totalAppointments}</div>
+            <div className="text-2xl font-bold">8</div>
+            <p className="text-xs text-muted-foreground">2 remaining</p>
           </CardContent>
         </Card>
-
         <Card>
-          <CardHeader>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Upcoming Appointments
+              Average Wait Time
             </CardTitle>
+            <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
-              {stats.upcomingAppointments}
-            </div>
+            <div className="text-2xl font-bold">15m</div>
+            <p className="text-xs text-muted-foreground">-2m from last week</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+              Patient Satisfaction
+            </CardTitle>
+            <Activity className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">98%</div>
+            <p className="text-xs text-muted-foreground">+2% from last month</p>
           </CardContent>
         </Card>
       </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Recent Appointments</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {/* Add appointment list component here */}
-          <p className="text-sm text-gray-500">No recent appointments</p>
-        </CardContent>
-      </Card>
+      <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-7">
+        <Card className="col-span-4">
+          <CardHeader>
+            <CardTitle>Overview</CardTitle>
+          </CardHeader>
+          <CardContent className="pl-2">
+            <Overview />
+          </CardContent>
+        </Card>
+        <Card className="col-span-3">
+          <CardHeader>
+            <CardTitle>Recent Appointments</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <RecentAppointments />
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

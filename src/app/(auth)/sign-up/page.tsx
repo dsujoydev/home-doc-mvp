@@ -18,6 +18,7 @@ import { useToast } from '@/hooks/use-toast';
 import { authClient } from '@/lib/auth/auth-client';
 import { userSignupSchema } from '@/validators/auth-schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import type { z } from 'zod';
@@ -25,7 +26,7 @@ import type { z } from 'zod';
 export default function SignUp() {
   const [pending, setPending] = useState(false);
   const { toast } = useToast();
-  // const router = useRouter();
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof userSignupSchema>>({
     resolver: zodResolver(userSignupSchema),
@@ -52,6 +53,7 @@ export default function SignUp() {
           toast.success(
             'Your account has been created. Check your email for a verification link.',
           );
+          router.push('/sign-in'); // Changed redirect to verification page
         },
         onError: (ctx) => {
           console.log('error', ctx);

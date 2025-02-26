@@ -48,9 +48,21 @@ export default function SignIn() {
           setPendingCredentials(true);
         },
         onSuccess: async () => {
-          // router.push('/successful');
-          router.refresh();
-          toast.success('Signin successful');
+          // Get session to access role
+          const { data: session } = await authClient.getSession();
+          if (session?.user?.role) {
+            const roleRoute =
+              {
+                doctor: '/doctor/dashboard',
+                admin: '/admin/dashboard',
+                caregiver: '/caregiver/dashboard',
+                general: '/',
+              }[session.user.role] || '/';
+
+            router.push(roleRoute);
+            router.refresh();
+            toast.success('Signin successful');
+          }
         },
         onError: (ctx) => {
           console.log(ctx);

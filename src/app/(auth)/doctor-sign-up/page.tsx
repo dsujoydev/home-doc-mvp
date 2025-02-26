@@ -42,7 +42,7 @@ const departments = [
 ];
 
 export default function DoctorSignUp() {
-  const toast = useToast();
+  const { toast } = useToast();
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [pending, setPending] = useState(false);
@@ -90,9 +90,9 @@ export default function DoctorSignUp() {
       if (!response.ok) {
         throw new Error(result.error || 'Signup failed');
       }
-      // toast.success('Signup successful');
+      toast.success('Signup successful');
       console.log('Signup successful', result);
-      router.push('/auth/verification'); // Changed redirect to verification page
+      router.push('/sign-in'); // Changed redirect to verification page
     } catch (error: any) {
       console.error('Signup error:', error.message);
     } finally {

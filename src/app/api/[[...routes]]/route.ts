@@ -2,6 +2,7 @@ import { auth } from '@/lib/auth/auth-config';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { handle } from 'hono/vercel';
+import { apiMiddleware } from '../middlewares/api-middleware';
 import { doctorRoutes } from '../routes/doctor';
 
 export const runtime = 'edge';
@@ -23,10 +24,12 @@ app.on(['POST', 'GET'], '/auth/**', (c) => {
 });
 
 // Apply auth middleware to all routes
-// app.use('*', authMiddleware);
+app.use('/doctor/*', apiMiddleware);
+app.use('/admin/*', apiMiddleware);
+app.use('/caregiver/*', apiMiddleware);
 
 // Mount doctor routes
-app.route('/doctor', doctorRoutes);  // Changed from '/api/doctor' to '/doctor'
+app.route('/doctor', doctorRoutes); // Changed from '/api/doctor' to '/doctor'
 
 // Test route
 // app.get('/hello', (c) => {
