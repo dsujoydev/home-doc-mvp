@@ -99,7 +99,7 @@ export default function SignIn() {
   // };
 
   return (
-    <div className="grow flex items-center justify-center p-4">
+    <div className="flex min-h-screen items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle className="text-3xl font-bold text-center text-gray-800">
@@ -142,15 +142,6 @@ export default function SignIn() {
               </LoadingButton>
             </form>
           </Form>
-          {/* <div className="mt-4">
-						<LoadingButton
-							pending={pendingGithub}
-							onClick={handleSignInWithGithub}
-						>
-							<GithubIcon className="w-4 h-4 mr-2" />
-							Continue with GitHub
-						</LoadingButton>
-					</div> */}
           <div className="mt-4 text-center text-sm">
             <Link
               href="/forgot-password"
