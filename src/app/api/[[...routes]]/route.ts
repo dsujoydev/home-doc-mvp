@@ -24,9 +24,10 @@ app.on(['POST', 'GET'], '/auth/**', (c) => {
 });
 
 // Apply auth middleware to all routes
-app.use('/doctor/*', apiMiddleware);
-app.use('/admin/*', apiMiddleware);
-app.use('/caregiver/*', apiMiddleware);
+// app.use('/doctor/*', apiMiddleware);
+// app.use('/admin/*', apiMiddleware);
+// app.use('/caregiver/*', apiMiddleware);
+app.use('/doctor/signup', apiMiddleware);
 
 // Mount doctor routes
 app.route('/doctor', doctorRoutes); // Changed from '/api/doctor' to '/doctor'

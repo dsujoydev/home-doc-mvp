@@ -4,8 +4,6 @@ import { authClient } from '@/lib/auth/auth-client';
 import { doctorSignupSchema } from '@/validators/doctor-schemas';
 import { eq } from 'drizzle-orm';
 import { Hono } from 'hono';
-// import { z } from 'zod';
-// import { authMiddleware } from '@/middlewares/auth';
 
 export const doctorRoutes = new Hono();
 
@@ -57,5 +55,65 @@ doctorRoutes.post('/signup', async (c) => {
       return c.json({ success: false, error: err.message }, 400);
     }
     return c.json({ success: false, error: 'An unknown error occurred' }, 500);
+  }
+});
+
+// Get all doctors
+doctorRoutes.get('/', async (c) => {
+  try {
+    const doctors = await db
+      .select({
+        id: doctorProfiles.id,
+        name: user.name,
+        email: user.email,
+        specialization: doctorProfiles.specialization,
+        hospital: doctorProfiles.hospital,
+        experience: doctorProfiles.experience,
+        phone: doctorProfiles.phone,
+      })
+      .from(doctorProfiles)
+      .innerJoin(user, eq(doctorProfiles.userId, user.id));
+
+    return c.json({
+      success: true,
+      data: doctors,
+    });
+  } catch (err) {
+    console.error('Error fetching doctors:', err);
+    return c.json({ success: false, error: 'Failed to fetch doctors' }, 500);
+  }
+});
+
+// Get doctor by ID
+doctorRoutes.get('/:id', async (c) => {
+  try {
+    const id = c.req.param('id');
+
+    const doctor = await db
+      .select({
+        id: doctorProfiles.id,
+        name: user.name,
+        email: user.email,
+        specialization: doctorProfiles.specialization,
+        hospital: doctorProfiles.hospital,
+        experience: doctorProfiles.experience,
+        phone: doctorProfiles.phone,
+      })
+      .from(doctorProfiles)
+      .innerJoin(user, eq(doctorProfiles.userId, user.id))
+      .where(eq(doctorProfiles.id, id))
+      .limit(1);
+
+    if (!doctor.length) {
+      return c.json({ success: false, error: 'Doctor not found' }, 404);
+    }
+
+    return c.json({
+      success: true,
+      data: doctor[0],
+    });
+  } catch (err) {
+    console.error('Error fetching doctor:', err);
+    return c.json({ success: false, error: 'Failed to fetch doctor' }, 500);
   }
 });
