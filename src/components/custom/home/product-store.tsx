@@ -16,7 +16,8 @@ export default function ProductStore() {
       price: 2499,
       originalPrice: 2999,
       description: 'Accurate and easy-to-use digital BP monitor for home use',
-      image: '/placeholder.svg?height=200&width=200',
+      image:
+        'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=400&auto=format&fit=crop',
       rating: 4.7,
       reviews: 86,
     },
@@ -25,7 +26,8 @@ export default function ProductStore() {
       price: 1299,
       originalPrice: 1599,
       description: 'Measures blood oxygen saturation levels and pulse rate',
-      image: '/placeholder.svg?height=200&width=200',
+      image:
+        'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=400&auto=format&fit=crop',
       rating: 4.5,
       reviews: 64,
     },
@@ -34,7 +36,8 @@ export default function ProductStore() {
       price: 499,
       originalPrice: 699,
       description: 'Fast and accurate temperature readings in seconds',
-      image: '/placeholder.svg?height=200&width=200',
+      image:
+        'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
       rating: 4.8,
       reviews: 112,
     },
@@ -44,7 +47,8 @@ export default function ProductStore() {
       originalPrice: 1099,
       description:
         'Comprehensive emergency kit with essential medical supplies',
-      image: '/placeholder.svg?height=200&width=200',
+      image:
+        'https://images.unsplash.com/photo-1603398938378-e54eab446dde?q=80&w=400&auto=format&fit=crop',
       rating: 4.6,
       reviews: 53,
     },
@@ -74,7 +78,7 @@ export default function ProductStore() {
           {products.map((product) => (
             <Card
               key={product.name}
-              className="overflow-hidden hover:shadow-md transition-shadow"
+              className="overflow-hidden hover:shadow-md transition-shadow flex flex-col h-full"
             >
               <div className="relative h-48 w-full bg-gray-100 flex items-center justify-center p-4">
                 <Image
@@ -98,7 +102,7 @@ export default function ProductStore() {
                   {product.name}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="pb-2">
+              <CardContent className="pb-2 flex-grow">
                 <p className="text-gray-600 text-sm mb-2">
                   {product.description}
                 </p>
@@ -128,14 +132,14 @@ export default function ProductStore() {
                 </div>
                 <div className="flex items-center">
                   <span className="text-xl font-bold text-gray-900">
-                    ₹{product.price}
+                    ৳{product.price}
                   </span>
                   <span className="ml-2 text-gray-500 line-through text-sm">
-                    ₹{product.originalPrice}
+                    ৳{product.originalPrice}
                   </span>
                 </div>
               </CardContent>
-              <CardFooter>
+              <CardFooter className="mt-auto flex justify-end">
                 <Button className="w-full bg-blue-600 hover:bg-blue-700">
                   Add to Cart
                 </Button>

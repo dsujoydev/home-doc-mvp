@@ -56,9 +56,9 @@ export default function FilterSidebar({
   return (
     <div className="w-full md:w-64 space-y-6">
       <div>
-        <Label htmlFor="search">Search by Name</Label>
+        <Label htmlFor="search-doctors">Search by Name</Label>
         <Input
-          id="search"
+          id="search-doctors"
           placeholder="Search doctors..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -67,12 +67,12 @@ export default function FilterSidebar({
       </div>
 
       <div>
-        <Label htmlFor="department">Department</Label>
+        <Label htmlFor="department-select">Department</Label>
         <Select
           onValueChange={setSelectedDepartment}
           defaultValue={selectedDepartment}
         >
-          <SelectTrigger id="department">
+          <SelectTrigger id="department-select">
             <SelectValue placeholder="Select department" />
           </SelectTrigger>
           <SelectContent>
@@ -86,12 +86,12 @@ export default function FilterSidebar({
       </div>
 
       <div>
-        <Label htmlFor="availability">Availability</Label>
+        <Label htmlFor="availability-select">Availability</Label>
         <Select
           onValueChange={setSelectedAvailability}
           defaultValue={selectedAvailability}
         >
-          <SelectTrigger id="availability">
+          <SelectTrigger id="availability-select">
             <SelectValue placeholder="Select availability" />
           </SelectTrigger>
           <SelectContent>
@@ -105,8 +105,9 @@ export default function FilterSidebar({
       </div>
 
       <div>
-        <Label>Consultation Fee Range</Label>
+        <Label htmlFor="fee-range">Consultation Fee Range</Label>
         <Slider
+          id="fee-range"
           min={0}
           max={200}
           step={10}
@@ -121,8 +122,9 @@ export default function FilterSidebar({
       </div>
 
       <div>
-        <Label>Experience (Years)</Label>
+        <Label htmlFor="experience-range">Experience (Years)</Label>
         <Slider
+          id="experience-range"
           min={0}
           max={30}
           step={1}

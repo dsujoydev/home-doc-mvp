@@ -6,7 +6,6 @@ import HowItWorks from '@/components/custom/home/how-it-works';
 import ProductStore from '@/components/custom/home/product-store';
 import SearchAppointment from '@/components/custom/home/search-appointment';
 import { ServicesCard } from '@/components/custom/home/services';
-import ServicesOverview from '@/components/custom/home/services-overview';
 import Testimonials from '@/components/custom/home/testimonials';
 import WhyChooseUs from '@/components/custom/home/why-choose-us';
 
@@ -16,15 +15,11 @@ export default function Home() {
       <section>
         <Hero />
       </section>
-      <section className="container mx-auto py-12">
-        <h1 className="text-3xl font-bold text-center mb-8">Our Services</h1>
+      <section>
         <ServicesCard />
       </section>
       <section>
         <SearchAppointment />
-      </section>
-      <section>
-        <ServicesOverview />
       </section>
       <section>
         <WhyChooseUs />

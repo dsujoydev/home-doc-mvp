@@ -85,7 +85,7 @@ export default function AboutHero() {
           </div>
           <div className="relative h-[300px] md:h-[400px] lg:h-[500px] rounded-xl overflow-hidden">
             <Image
-              src="/placeholder.svg?height=500&width=600"
+              src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=2070"
               alt="HomeDoc medical team"
               fill
               className="object-cover"

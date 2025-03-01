@@ -67,7 +67,7 @@ export default function HealthPackages() {
             Health Packages & Memberships
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Preventive healthcare packages for individuals and families
+            Preventive healthcare packages for individuals and families.
           </p>
         </div>
 
@@ -75,21 +75,30 @@ export default function HealthPackages() {
           {packages.map((pkg) => (
             <Card
               key={pkg.name}
-              className={`overflow-hidden ${pkg.popular ? 'border-blue-500 border-2 relative' : 'border-gray-200'}`}
+              className={`flex flex-col justify-between overflow-hidden border ${
+                pkg.popular
+                  ? 'border-blue-500 border-2 relative shadow-lg'
+                  : 'border-gray-200 shadow-md'
+              }`}
             >
               {pkg.popular && (
                 <div className="absolute top-0 right-0 bg-blue-500 text-white px-4 py-1 text-sm font-medium">
                   Most Popular
                 </div>
               )}
-              <CardHeader className="pb-2">
-                <CardTitle className="text-xl font-bold">{pkg.name}</CardTitle>
-                <div className="mt-2">
-                  <span className="text-3xl font-bold">₹{pkg.price}</span>
-                  <span className="text-gray-500 ml-1">/package</span>
+              <CardHeader>
+                <CardTitle className="text-xl font-bold text-gray-900">
+                  {pkg.name}
+                </CardTitle>
+                <div className="mt-2 flex items-end">
+                  <span className="text-4xl font-extrabold text-blue-600">
+                    ৳{pkg.price}
+                  </span>
+                  <span className="text-gray-500 ml-1 text-sm">/package</span>
                 </div>
               </CardHeader>
-              <CardContent className="pb-2">
+
+              <CardContent className="flex-grow">
                 <p className="text-gray-600 mb-4">{pkg.description}</p>
                 <ul className="space-y-2">
                   {pkg.features.map((feature) => (
@@ -100,9 +109,10 @@ export default function HealthPackages() {
                   ))}
                 </ul>
               </CardContent>
-              <CardFooter>
+
+              <CardFooter className="mt-auto flex justify-end">
                 <Button
-                  className={`w-full ${pkg.popular ? 'bg-blue-600 hover:bg-blue-700' : ''}`}
+                  className={`w-full ${pkg.popular ? 'bg-blue-600 hover:bg-blue-700' : 'border-gray-300 hover:bg-gray-100 text-gray-700'}`}
                   variant={pkg.popular ? 'default' : 'outline'}
                 >
                   Book Now
@@ -115,7 +125,7 @@ export default function HealthPackages() {
         <div className="mt-12 text-center">
           <Button
             variant="outline"
-            className="border-blue-600 text-blue-600 hover:bg-blue-50"
+            className="border-blue-600 text-blue-600 hover:bg-blue-50 px-6 py-3 text-lg font-medium"
           >
             View All Health Packages
           </Button>

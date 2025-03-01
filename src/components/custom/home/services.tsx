@@ -10,6 +10,7 @@ import {
 import {
   Activity,
   Ambulance,
+  ChevronRight,
   Home,
   Phone,
   Star,
@@ -28,7 +29,7 @@ interface Service {
   link?: string;
 }
 
-const services: Service[] = [
+const servicesMain: Service[] = [
   {
     id: 1,
     title: 'Home Doctor Service',
@@ -98,34 +99,66 @@ const services: Service[] = [
 
 export function ServicesCard() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
-      {services.map((service) => (
-        <Card key={service.id} className="flex flex-col">
-          <CardHeader>
-            <div className="w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center mb-4">
-              {service.icon}
-            </div>
-            <CardTitle>{service.title}</CardTitle>
-            <CardDescription>{service.description}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex-grow">
-            <ul className="list-disc list-inside space-y-2">
-              {service.services?.map((item) => (
-                <li key={`${service.id}-${item}`} className="text-sm">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-          <CardFooter>
-            <Link href={service.link ?? '#'}>
-              <Button className="w-full">
-                <Phone className="mr-2 h-4 w-4" /> Contact Us
-              </Button>
-            </Link>
-          </CardFooter>
-        </Card>
-      ))}
-    </div>
+    <section className="py-16 bg-gray-50">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            Our Key Services
+          </h2>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            Comprehensive healthcare solutions delivered to your doorstep
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {servicesMain.map((service) => (
+            <Card
+              key={service.id}
+              className="border-2 border-gray-100 hover:border-blue-100 hover:shadow-md transition-all flex flex-col h-full"
+            >
+              <CardHeader className="pb-2">
+                <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4">
+                  {service.icon}
+                </div>
+                <CardTitle className="text-xl font-bold">
+                  {service.title}
+                </CardTitle>
+                <CardDescription className="text-base mt-2">
+                  {service.description}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                {service.services && service.services.length > 0 && (
+                  <ul className="space-y-2 mt-2">
+                    {service.services.map((item, index) => (
+                      <li
+                        key={`${service.id}-${index}`}
+                        className="text-sm flex items-start"
+                      >
+                        <ChevronRight className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </CardContent>
+              <CardFooter className="pt-2">
+                <Link href={service.link ?? '#'} className="w-full">
+                  <Button className="w-full bg-blue-600 hover:bg-blue-700">
+                    <Phone className="mr-2 h-4 w-4" /> Contact Us
+                  </Button>
+                </Link>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <Button className="bg-blue-600 hover:bg-blue-700">
+            View All Services
+          </Button>
+        </div>
+      </div>
+    </section>
   );
 }
