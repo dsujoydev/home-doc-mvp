@@ -161,9 +161,9 @@ export default function DoctorSignUp() {
             {step === 1 && (
               <>
                 <div>
-                  <Label htmlFor="doctor-name">Full Name</Label>
+                  <Label htmlFor="name">Full Name</Label>
                   <Input
-                    id="doctor-name"
+                    id="name"
                     type="text"
                     autoComplete="name"
                     className="mt-1"
@@ -172,9 +172,9 @@ export default function DoctorSignUp() {
                 </div>
 
                 <div>
-                  <Label htmlFor="doctor-email">Email address</Label>
+                  <Label htmlFor="email">Email address</Label>
                   <Input
-                    id="doctor-email"
+                    id="email"
                     type="email"
                     autoComplete="email"
                     className="mt-1"
@@ -183,9 +183,9 @@ export default function DoctorSignUp() {
                 </div>
 
                 <div>
-                  <Label htmlFor="doctor-phone">Phone Number</Label>
+                  <Label htmlFor="phone">Phone Number</Label>
                   <Input
-                    id="doctor-phone"
+                    id="phone"
                     type="tel"
                     autoComplete="tel"
                     className="mt-1"
@@ -218,9 +218,9 @@ export default function DoctorSignUp() {
                 </div>
 
                 <div>
-                  <Label htmlFor="doctor-license">Medical License Number</Label>
+                  <Label htmlFor="license">Medical License Number</Label>
                   <Input
-                    id="doctor-license"
+                    id="license"
                     type="text"
                     className="mt-1"
                     {...form.register('licenseNumber')}
@@ -228,9 +228,9 @@ export default function DoctorSignUp() {
                 </div>
 
                 <div>
-                  <Label htmlFor="doctor-hospital">Hospital/Clinic</Label>
+                  <Label htmlFor="hospital">Hospital/Clinic</Label>
                   <Input
-                    id="doctor-hospital"
+                    id="hospital"
                     type="text"
                     className="mt-1"
                     {...form.register('hospital')}
@@ -238,9 +238,9 @@ export default function DoctorSignUp() {
                 </div>
 
                 <div>
-                  <Label htmlFor="doctor-experience">Years of Experience</Label>
+                  <Label htmlFor="experience">Years of Experience</Label>
                   <Input
-                    id="doctor-experience"
+                    id="experience"
                     type="number"
                     min="0"
                     className="mt-1"

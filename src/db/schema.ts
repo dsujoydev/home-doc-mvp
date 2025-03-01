@@ -1,6 +1,7 @@
 import {
   boolean,
   integer,
+  numeric,
   pgEnum,
   pgTable,
   text,
@@ -79,6 +80,46 @@ export const doctorProfiles = pgTable('doctor_profiles', {
   hospital: text('hospital').notNull(),
   experience: integer('experience').notNull().default(0),
   phone: text('phone').notNull(),
+  // New optional fields
+  subspecialization: text('subspecialization'),
+  gender: text('gender'),
+  department: text('department'),
+  consultationFee: integer('consultation_fee').default(0),
+  homeVisitFee: integer('home_visit_fee'),
+  onlineConsultationFee: integer('online_consultation_fee'),
+  offersHomeVisits: boolean('offers_home_visits').default(false),
+  offersOnlineConsultation: boolean('offers_online_consultation').default(false),
+  education: text('education'),
+  about: text('about'),
+  averageRating: numeric('average_rating').default('0'),
+  totalRatings: integer('total_ratings').default(0),
+  profileImage: text('profile_image'),
+  ...timestampFields,
+});
+
+// Table for doctor availability
+export const doctorAvailability = pgTable('doctor_availability', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  doctorId: uuid('doctor_id')
+    .references(() => doctorProfiles.id, { onDelete: 'cascade' })
+    .notNull(),
+  dayOfWeek: text('day_of_week').notNull(), // 'MON', 'TUE', 'WED', etc.
+  startTime: text('start_time').notNull(), // '09:00'
+  endTime: text('end_time').notNull(), // '17:00'
+  isAvailable: boolean('is_available').default(true),
+  maxAppointments: integer('max_appointments').default(10),
+  ...timestampFields,
+});
+
+// Table for doctor qualifications
+export const doctorQualifications = pgTable('doctor_qualifications', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  doctorId: uuid('doctor_id')
+    .references(() => doctorProfiles.id, { onDelete: 'cascade' })
+    .notNull(),
+  degree: text('degree').notNull(),
+  institution: text('institution').notNull(),
+  year: integer('year'),
   ...timestampFields,
 });
 

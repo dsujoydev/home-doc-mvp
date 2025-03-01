@@ -8,6 +8,13 @@
       "when": 1740476308348,
       "tag": "0000_lonely_scorpion",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1740854750098,
+      "tag": "0001_damp_red_ghost",
+      "breakpoints": true
     }
   ]
 }
