@@ -35,7 +35,7 @@ const data = {
         },
         {
           title: 'Profile',
-          url: 'doctor/dashboard/profile',
+          url: 'profile',
           icon: UserRound,
         },
         {
@@ -144,8 +144,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton
                       asChild
-                      isActive={item.isActive}
-                      className="text-lg"
+                      // isActive={item?.isActive}
                     >
                       <a href={item.url} className="flex items-center gap-3">
                         {item.icon && <item.icon className="h-4 w-4" />}

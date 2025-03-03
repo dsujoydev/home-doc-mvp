@@ -1,4 +1,3 @@
-'use client';
 import { AppSidebar } from '@/components/app-sidebar';
 import {
   Breadcrumb,
@@ -14,16 +13,12 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { useAuth } from '@/hooks/use-auth';
 
 export default function DoctorLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  // No need for authorization checks - middleware handles it
-  const { user } = useAuth();
-
   return (
     // <RouteProtection
     //   allowedRoles={[ROLES.DOCTOR]}
