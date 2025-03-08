@@ -1,18 +1,18 @@
-import type { MiddlewareHandler } from 'hono';
 import { authClient } from '@/lib/auth/auth-client';
 import { ROLES } from '@/lib/auth/auth-config';
+import type { MiddlewareHandler } from 'hono';
 
-const publicApiRoutes = [
-  '/api/auth/signup',
-  '/api/auth/signin',
-  '/api/auth/verify-email',
+const publicApiRoutes: string[] = [
+  // '/api/auth/signup',
+  // '/api/auth/signin',
+  // '/api/auth/verify-email',
 ];
 
 export const apiMiddleware: MiddlewareHandler = async (c, next) => {
   const path = c.req.path;
 
   // Allow public API routes
-  if (publicApiRoutes.some(route => path.startsWith(route))) {
+  if (publicApiRoutes.some((route) => path.startsWith(route))) {
     return next();
   }
 
@@ -32,7 +32,7 @@ export const apiMiddleware: MiddlewareHandler = async (c, next) => {
   }
 
   if (
-    path.startsWith('/api/admin/') && 
+    path.startsWith('/api/admin/') &&
     ![ROLES.ADMIN, ROLES.SUPERADMIN].includes(userRole)
   ) {
     return c.json({ error: 'Forbidden', status: 403 }, 403);
@@ -44,6 +44,6 @@ export const apiMiddleware: MiddlewareHandler = async (c, next) => {
 
   // Add user info to context for route handlers
   c.set('user', session.user);
-  
+
   await next();
 };
