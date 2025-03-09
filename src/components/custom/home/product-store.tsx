@@ -27,7 +27,7 @@ export default function ProductStore() {
       originalPrice: 1599,
       description: 'Measures blood oxygen saturation levels and pulse rate',
       image:
-        'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=400&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1583947215259-38e31be8751f?q=80&w=400&auto=format&fit=crop',
       rating: 4.5,
       reviews: 64,
     },

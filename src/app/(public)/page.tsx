@@ -1,3 +1,4 @@
+import { DisabledFeature } from '@/components/custom/disabled-feature';
 import BlogSection from '@/components/custom/home/blog';
 import ContactSupport from '@/components/custom/home/contact-support';
 import HealthPackages from '@/components/custom/home/health-packages';
@@ -19,7 +20,9 @@ export default function Home() {
         <ServicesCard />
       </section>
       <section>
-        <SearchAppointment />
+        <DisabledFeature message="Coming soon">
+          <SearchAppointment />
+        </DisabledFeature>
       </section>
       <section>
         <WhyChooseUs />
@@ -31,13 +34,17 @@ export default function Home() {
         <Testimonials />
       </section>
       <section>
-        <HealthPackages />
+        <DisabledFeature message="Coming soon">
+          <HealthPackages />
+        </DisabledFeature>
       </section>
       <section>
         <BlogSection />
       </section>
       <section>
-        <ProductStore />
+        <DisabledFeature message="Coming soon">
+          <ProductStore />
+        </DisabledFeature>
       </section>
       <section>
         <ContactSupport />

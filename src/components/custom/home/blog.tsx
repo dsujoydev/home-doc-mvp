@@ -18,7 +18,8 @@ export default function BlogSection() {
         'Learn about the symptoms and situations when you should consider booking a doctor for a home visit instead of going to a hospital.',
       category: 'Health Tips',
       date: 'June 15, 2023',
-      image: '/placeholder.svg?height=200&width=400',
+      image:
+        'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80',
     },
     {
       title: 'How to Manage Blood Pressure at Home?',
@@ -26,7 +27,8 @@ export default function BlogSection() {
         'Simple lifestyle changes and monitoring techniques to keep your blood pressure under control from the comfort of your home.',
       category: 'Chronic Care',
       date: 'May 28, 2023',
-      image: '/placeholder.svg?height=200&width=400',
+      image:
+        'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80',
     },
     {
       title: 'Essential Medical Equipment for Every Home',
@@ -34,7 +36,8 @@ export default function BlogSection() {
         'A guide to the basic medical devices and equipment that every household should have for emergencies and regular health monitoring.',
       category: 'Healthcare Products',
       date: 'April 10, 2023',
-      image: '/placeholder.svg?height=200&width=400',
+      image:
+        'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80',
     },
   ];
 
@@ -66,10 +69,11 @@ export default function BlogSection() {
             >
               <div className="relative h-48 w-full">
                 <Image
-                  src={article.image || '/placeholder.svg'}
+                  src={article.image}
                   alt={article.title}
                   fill
                   className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
               <CardHeader className="pb-2">

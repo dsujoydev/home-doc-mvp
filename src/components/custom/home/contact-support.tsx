@@ -7,7 +7,15 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { HelpCircle, MessageSquare, Phone } from 'lucide-react';
+import {
+  Facebook,
+  HelpCircle,
+  Instagram,
+  MessageCircle,
+  Phone,
+  PhoneIcon as WhatsApp,
+} from 'lucide-react';
+import Link from 'next/link';
 
 export default function ContactSupport() {
   const faqs = [
@@ -19,7 +27,7 @@ export default function ContactSupport() {
     {
       question: 'What areas do you provide service in?',
       answer:
-        "We currently provide healthcare services in major districts including Dhaka, Chittagong, Sylhet, Rajshahi, and Khulna. We're continuously expanding our coverage to more areas.",
+        "We currently provide healthcare services in Dhaka. We're continuously expanding our coverage to more areas.",
     },
     {
       question: 'How much does a doctor home visit cost?',
@@ -50,28 +58,60 @@ export default function ContactSupport() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-              <div className="bg-blue-50 p-6 rounded-lg flex flex-col items-center text-center">
-                <Phone className="h-10 w-10 text-blue-600 mb-4" />
-                <h3 className="text-xl font-bold mb-2">Call Us</h3>
-                <p className="text-gray-600 mb-4">24/7 Helpline Available</p>
-                <Button className="bg-blue-600 hover:bg-blue-700">
-                  +880 1234-567890
-                </Button>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:items-stretch">
+          <div className="flex flex-col h-full">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+              <div className="bg-blue-50 p-6 rounded-lg flex flex-col h-full">
+                <div className="flex flex-col items-center text-center flex-grow">
+                  <Phone className="h-10 w-10 text-blue-600 mb-4" />
+                  <h3 className="text-xl font-bold mb-2">Call Us</h3>
+                  <p className="text-gray-600 mb-4">24/7 Helpline Available</p>
+                </div>
+                <div className="mt-auto flex justify-center">
+                  <Button className="bg-blue-600 hover:bg-blue-700 h-10 w-full max-w-[200px] truncate">
+                    <Phone className="h-4 w-4 mr-2 flex-shrink-0" />
+                    <span className="truncate">+880 1619700226</span>
+                  </Button>
+                </div>
               </div>
-              <div className="bg-blue-50 p-6 rounded-lg flex flex-col items-center text-center">
-                <MessageSquare className="h-10 w-10 text-blue-600 mb-4" />
-                <h3 className="text-xl font-bold mb-2">WhatsApp</h3>
-                <p className="text-gray-600 mb-4">Chat with our support team</p>
-                <Button className="bg-green-600 hover:bg-green-700">
-                  WhatsApp Support
-                </Button>
+              <div className="bg-blue-50 p-6 rounded-lg flex flex-col h-full">
+                <div className="flex flex-col items-center text-center flex-grow">
+                  <WhatsApp className="h-10 w-10 text-green-600 mb-4" />
+                  <h3 className="text-xl font-bold mb-2">WhatsApp</h3>
+                  <p className="text-gray-600 mb-4">
+                    Chat with our support team
+                  </p>
+                </div>
+                <div className="mt-auto flex justify-center">
+                  <Link
+                    href="https://wa.me/message/KVC2ICEERTRBL1"
+                    target="_blank"
+                  >
+                    <Button className="bg-green-600 hover:bg-green-700 h-10 w-full max-w-[200px]">
+                      <WhatsApp className="h-4 w-4 mr-2 flex-shrink-0" />
+                      <span className="truncate">Home Doc</span>
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+              <div className="bg-blue-50 p-6 rounded-lg flex flex-col h-full">
+                <div className="flex flex-col items-center text-center flex-grow">
+                  <MessageCircle className="h-10 w-10 text-blue-600 mb-4" />
+                  <h3 className="text-xl font-bold mb-2">Messenger</h3>
+                  <p className="text-gray-600 mb-4">Connect on Facebook</p>
+                </div>
+                <div className="mt-auto flex justify-center">
+                  <Link href="https://m.me/533322823207733" target="_blank">
+                    <Button className="bg-[#0084FF] hover:bg-[#0077E6] h-10 w-full max-w-[200px]">
+                      <MessageCircle className="h-4 w-4 mr-2 flex-shrink-0" />
+                      <span className="truncate">Messenger</span>
+                    </Button>
+                  </Link>
+                </div>
               </div>
             </div>
 
-            <div className="bg-gray-50 p-6 rounded-lg">
+            <div className="bg-gray-50 p-6 rounded-lg flex-grow">
               <h3 className="text-xl font-bold mb-6 flex items-center">
                 <HelpCircle className="h-6 w-6 mr-2 text-blue-600" />
                 Frequently Asked Questions
@@ -91,9 +131,9 @@ export default function ContactSupport() {
             </div>
           </div>
 
-          <div className="bg-gray-50 p-8 rounded-lg">
+          <div className="bg-gray-50 p-8 rounded-lg h-full flex flex-col">
             <h3 className="text-xl font-bold mb-6">Send Us a Message</h3>
-            <form className="space-y-4">
+            <form className="space-y-4 flex-grow">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label htmlFor="name" className="text-sm font-medium">
@@ -141,6 +181,30 @@ export default function ContactSupport() {
                 Send Message
               </Button>
             </form>
+
+            <div className="mt-8 pt-6 border-t border-gray-200">
+              <h4 className="text-lg font-medium mb-4">Connect With Us</h4>
+              <div className="flex items-center space-x-4">
+                <a
+                  href="https://www.facebook.com/profile.php?id=61573136653022"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center text-gray-700 hover:text-blue-600 transition-colors"
+                >
+                  <Facebook className="h-6 w-6 mr-2" />
+                  <span>Facebook Page</span>
+                </a>
+                <a
+                  href="https://instagram.com/homedoc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center text-gray-700 hover:text-pink-600 transition-colors"
+                >
+                  <Instagram className="h-6 w-6 mr-2" />
+                  <span>Instagram</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>

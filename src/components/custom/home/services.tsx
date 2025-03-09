@@ -41,6 +41,7 @@ const servicesMain: Service[] = [
       'Quick response anywhere',
       'Affordable and high-quality medical services',
     ],
+    link: 'https://wa.me/p/29295080223473351/8801619700226',
   },
   {
     id: 2,
@@ -52,6 +53,7 @@ const servicesMain: Service[] = [
       'Treatment for common illnesses to complex diseases',
       'Personalized medical advice based on patient needs',
     ],
+    link: 'https://wa.me/p/29295080223473351/8801619700226',
   },
   {
     id: 3,
@@ -62,7 +64,7 @@ const servicesMain: Service[] = [
       'Blood pressure, sugar level, and heart rate checkups',
       'Detailed health reports provided',
     ],
-    link: 'https://www.whatsapp.com/product/28471854929128385/8801619700226/?app_absent=0',
+    link: 'https://wa.me/p/28471854929128385/8801619700226',
   },
   {
     id: 4,
@@ -84,6 +86,7 @@ const servicesMain: Service[] = [
       'Injections, wound dressing, and other nursing services',
       'Long-term care based on patient needs',
     ],
+    link: 'https://wa.me/p/9621198517900386/8801619700226',
   },
   {
     id: 6,
@@ -94,6 +97,7 @@ const servicesMain: Service[] = [
       'Coordination with specialist doctors',
       'Referral services tailored to patient needs',
     ],
+    link: 'https://wa.me/p/9241545089259629/8801619700226',
   },
 ];
 

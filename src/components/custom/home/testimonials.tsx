@@ -15,7 +15,8 @@ export default function Testimonials() {
       location: 'Dhaka',
       quote:
         'The doctor home visit service was excellent. The doctor was very professional and took time to explain everything clearly. Highly recommended!',
-      image: '/placeholder.svg?height=100&width=100',
+      image:
+        'https://images.unsplash.com/photo-1597223557154-721c1cecc4b0?auto=format&fit=crop&w=300&h=300&q=80',
       rating: 5,
     },
     {
@@ -23,7 +24,8 @@ export default function Testimonials() {
       location: 'Chittagong',
       quote:
         'I was skeptical about online consultation, but it was so convenient and the doctor was very thorough. The prescribed treatment worked perfectly.',
-      image: '/placeholder.svg?height=100&width=100',
+      image:
+        'https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=300&h=300&q=80',
       rating: 4,
     },
     {
@@ -31,7 +33,8 @@ export default function Testimonials() {
       location: 'Sylhet',
       quote:
         "The nursing care for my elderly mother was exceptional. The nurse was compassionate, skilled, and always on time. We're very grateful.",
-      image: '/placeholder.svg?height=100&width=100',
+      image:
+        'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&h=300&q=80',
       rating: 5,
     },
     {
@@ -39,7 +42,8 @@ export default function Testimonials() {
       location: 'Rajshahi',
       quote:
         'The health checkup package was comprehensive and the technician who came to our home was very professional. Great value for money.',
-      image: '/placeholder.svg?height=100&width=100',
+      image:
+        'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&h=300&q=80',
       rating: 5,
     },
   ];
@@ -64,8 +68,8 @@ export default function Testimonials() {
                 key={testimonial.name}
                 className="md:basis-1/2 lg:basis-1/3"
               >
-                <Card className="h-full border-2 border-gray-100">
-                  <CardContent className="pt-6">
+                <Card className="h-full border-2 border-gray-100 flex flex-col">
+                  <CardContent className="pt-6 flex-grow">
                     <div className="flex text-yellow-400 mb-4">
                       {[...Array(5)].map((_, i) => (
                         <svg
@@ -89,14 +93,15 @@ export default function Testimonials() {
                       "{testimonial.quote}"
                     </blockquote>
                   </CardContent>
-                  <CardFooter className="pt-0">
-                    <div className="flex items-center">
+                  <CardFooter className="pt-4 mt-auto border-t">
+                    <div className="flex items-center w-full">
                       <div className="relative h-12 w-12 rounded-full overflow-hidden mr-4">
                         <Image
-                          src={testimonial.image || '/placeholder.svg'}
+                          src={testimonial.image}
                           alt={testimonial.name}
                           fill
                           className="object-cover"
+                          sizes="48px"
                         />
                       </div>
                       <div>
