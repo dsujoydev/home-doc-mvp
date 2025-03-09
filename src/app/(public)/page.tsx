@@ -13,35 +13,35 @@ import WhyChooseUs from '@/components/custom/home/why-choose-us';
 export default function Home() {
   return (
     <main className="font-[family-name:var(--font-geist-sans)]">
-      <section>
+      <section id="hero">
         <Hero />
       </section>
-      <section>
+      <section id="services">
         <ServicesCard />
       </section>
-      <section>
+      <section id="appointments">
         <DisabledFeature message="Coming soon">
           <SearchAppointment />
         </DisabledFeature>
       </section>
-      <section>
+      <section id="why-choose-us">
         <WhyChooseUs />
       </section>
-      <section>
+      <section id="how-it-works">
         <HowItWorks />
       </section>
-      <section>
+      <section id="testimonials">
         <Testimonials />
       </section>
-      <section>
+      <section id="health-packages">
         <DisabledFeature message="Coming soon">
           <HealthPackages />
         </DisabledFeature>
       </section>
-      <section>
+      <section id="blog">
         <BlogSection />
       </section>
-      <section>
+      <section id="store">
         <DisabledFeature message="Coming soon">
           <ProductStore />
         </DisabledFeature>

@@ -30,7 +30,9 @@ export default function Footer() {
             </p>
             <div className="flex space-x-4">
               <Link
-                href="#"
+                href="https://www.facebook.com/profile.php?id=61573136653022"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 <Facebook className="h-5 w-5" />
@@ -67,7 +69,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link
-                  href="#"
+                  href="/"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   Home
@@ -75,7 +77,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/about"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   About Us
@@ -83,7 +85,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/#services"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   Services
@@ -91,15 +93,15 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/#how-it-works"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
-                  Doctors
+                  How It Works
                 </Link>
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/#health-packages"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   Health Packages
@@ -107,7 +109,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/#blog"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   Blog
@@ -115,7 +117,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/#contact"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   Contact Us
@@ -137,7 +139,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center">
                 <Phone className="h-5 w-5 text-blue-500 mr-2 shrink-0" />
-                <span className="text-gray-400">+880 1234-567890</span>
+                <span className="text-gray-400">+880 1619700226</span>
               </li>
               <li className="flex items-center">
                 <Mail className="h-5 w-5 text-blue-500 mr-2 shrink-0" />
