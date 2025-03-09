@@ -7,16 +7,16 @@ export default function OurStory() {
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Story</h2>
           <p className="text-xl text-gray-600">
-            How we started and grew to become the leading home healthcare
-            provider
+            How we started our journey to transform home healthcare in
+            Bangladesh
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="relative h-[400px] rounded-xl overflow-hidden">
             <Image
-              src="/placeholder.svg?height=400&width=600"
-              alt="HomeDoc founders"
+              src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?auto=format&fit=crop&q=80&w=2070"
+              alt="HomeDoc founders discussing healthcare plans"
               fill
               className="object-cover"
             />
@@ -26,63 +26,62 @@ export default function OurStory() {
             <div className="space-y-4">
               <div className="flex items-center gap-4">
                 <div className="bg-blue-600 text-white text-lg font-bold rounded-full w-12 h-12 flex items-center justify-center shrink-0">
-                  2018
+                  Jan
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900">
-                    The Beginning
-                  </h3>
+                  <h3 className="text-xl font-bold text-gray-900">The Idea</h3>
                   <p className="text-gray-700">
-                    HomeDoc was founded by Dr. Rahman and Dr. Khan, who
-                    recognized the challenges many patients faced in accessing
-                    quality healthcare, especially the elderly and those with
-                    mobility issues.
+                    HomeDoc was conceived by Dr. Rahman and Dr. Khan in early
+                    2023, after witnessing firsthand the challenges many
+                    patients faced in accessing quality healthcare, especially
+                    the elderly and those with mobility issues.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
                 <div className="bg-blue-600 text-white text-lg font-bold rounded-full w-12 h-12 flex items-center justify-center shrink-0">
-                  2019
+                  Feb
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-gray-900">
-                    Expanding Services
+                    Initial Team Formation
                   </h3>
                   <p className="text-gray-700">
-                    We expanded our team to include specialists across multiple
-                    disciplines and introduced nursing care and health checkup
-                    packages.
+                    We assembled our core team of 5 healthcare professionals and
+                    tech experts, combining medical expertise with digital
+                    innovation to create our service model.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
                 <div className="bg-blue-600 text-white text-lg font-bold rounded-full w-12 h-12 flex items-center justify-center shrink-0">
-                  2020
+                  March
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-gray-900">
-                    Digital Transformation
+                    Beta Launch
                   </h3>
                   <p className="text-gray-700">
-                    During the pandemic, we rapidly adapted to provide
-                    telemedicine services, allowing patients to receive care
-                    without leaving their homes.
+                    We launched our beta service in select neighborhoods of
+                    Dhaka, offering home visits and telemedicine consultations
+                    to our first 50 patients.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
                 <div className="bg-blue-600 text-white text-lg font-bold rounded-full w-12 h-12 flex items-center justify-center shrink-0">
-                  2023
+                  Now
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-gray-900">Today</h3>
                   <p className="text-gray-700">
-                    Today, HomeDoc serves thousands of patients across multiple
-                    districts, with a team of over 100 healthcare professionals
-                    dedicated to providing exceptional care.
+                    Just months into our journey, HomeDoc has already served
+                    over 100 patients across Dhaka. We're growing our team and
+                    expanding our services to meet the increasing demand for
+                    convenient, high-quality home healthcare.
                   </p>
                 </div>
               </div>

@@ -46,7 +46,7 @@ export default function Home() {
           <ProductStore />
         </DisabledFeature>
       </section>
-      <section>
+      <section id="contact">
         <ContactSupport />
       </section>
     </main>

@@ -10,22 +10,32 @@ export default function CallToAction() {
             Ready to Experience Quality Healthcare at Home?
           </h2>
           <p className="text-xl opacity-90 mb-8">
-            Join thousands of satisfied patients who have trusted HomeDoc for
-            their healthcare needs.
+            Join our growing community of patients who trust HomeDoc for their
+            healthcare needs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
-              className="bg-white text-blue-700 hover:bg-gray-100"
+              className="bg-white text-blue-700 hover:bg-blue-50 font-medium shadow-md"
             >
-              <Link href="/">Book a Doctor</Link>
+              <Link
+                href="/find-doctor"
+                className="flex items-center justify-center w-full h-full"
+              >
+                Book a Doctor
+              </Link>
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="border-white text-white hover:bg-blue-700"
+              className="border-white text-blue-700 hover:bg-blue-500 hover:border-transparent font-medium shadow-md"
             >
-              <Link href="/contact">Contact Us</Link>
+              <Link
+                href="/#contact"
+                className="flex items-center justify-center w-full h-full"
+              >
+                Contact Us
+              </Link>
             </Button>
           </div>
         </div>

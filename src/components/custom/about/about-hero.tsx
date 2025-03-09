@@ -33,7 +33,7 @@ export default function AboutHero() {
                   </svg>
                 </div>
                 <span className="text-gray-700 font-medium">
-                  Established 2018
+                  Established 2025
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -55,7 +55,7 @@ export default function AboutHero() {
                   </svg>
                 </div>
                 <span className="text-gray-700 font-medium">
-                  100+ Medical Professionals
+                  5+ Medical Professionals
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -78,15 +78,15 @@ export default function AboutHero() {
                   </svg>
                 </div>
                 <span className="text-gray-700 font-medium">
-                  50,000+ Patients Served
+                  100+ Patients Served
                 </span>
               </div>
             </div>
           </div>
           <div className="relative h-[300px] md:h-[400px] lg:h-[500px] rounded-xl overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=2070"
-              alt="HomeDoc medical team"
+              src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&q=80&w=2070"
+              alt="HomeDoc medical team providing home healthcare"
               fill
               className="object-cover"
               priority

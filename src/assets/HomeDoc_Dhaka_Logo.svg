@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-2, .cls-3 {
+        fill-rule: evenodd;
+      }
+
+      .cls-3 {
+        fill: url(#linear-gradient-4);
+      }
+
+      .cls-4 {
+        fill: url(#linear-gradient);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="160.3" y1="8.92" x2="319.27" y2="183.97" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#57c09c"/>
+      <stop offset="1" stop-color="#175a9d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="10387.72" y1="414.23" x2="10670.46" y2="414.23" gradientTransform="translate(10697.28 615.76) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#57c09c"/>
+      <stop offset="1" stop-color="#175a9d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="12746.59" y1="3299.73" x2="12905.56" y2="3474.78" gradientTransform="translate(13098.29 3802.82) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#57c09c"/>
+      <stop offset="1" stop-color="#175a9d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-4" x1="-2198.57" y1="-2876.58" x2="-1915.84" y2="-2876.58" gradientTransform="translate(2401.01 3187.05)" xlink:href="#linear-gradient-3"/>
+  </defs>
+  <path class="cls-4" d="M309.58,43.84v32.36s0,.08-.02.11t0,.03s-.03.06-.03.11c-.99,4.43-16.74,70.02-103.94,111.82V43.84h103.99Z"/>
+  <path class="cls-2" d="M309.56,76.33C283.67,340.74,26.83,326.59,26.83,326.59v-103.99c79.78,0,137.33-14.5,178.77-34.35,87.2-41.8,102.95-107.39,103.94-111.82,0-.05.02-.08.03-.11Z"/>
+  <g>
+    <path class="cls-1" d="M202.42,468.16v-32.36s0-.08.02-.11t0-.03s.03-.06.03-.11c.99-4.43,16.74-70.02,103.94-111.82v144.42h-103.99Z"/>
+    <path class="cls-3" d="M202.44,435.67c25.89-264.4,282.74-250.26,282.74-250.26v103.99c-79.78,0-137.33,14.5-178.77,34.35-87.2,41.8-102.95,107.39-103.94,111.82,0,.05-.02.08-.03.11Z"/>
+  </g>
+</svg>

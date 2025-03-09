@@ -4,47 +4,47 @@ export default function Achievements() {
   const stats = [
     {
       icon: <Users className="h-8 w-8 text-blue-600" />,
-      value: '50,000+',
+      value: '100+',
       label: 'Patients Served',
     },
     {
       icon: <MapPin className="h-8 w-8 text-blue-600" />,
-      value: '5+',
-      label: 'Districts Covered',
+      value: '1',
+      label: 'District Covered',
     },
     {
       icon: <Calendar className="h-8 w-8 text-blue-600" />,
-      value: '5+',
-      label: 'Years of Service',
+      value: '<1',
+      label: 'Year of Service',
     },
     {
       icon: <Star className="h-8 w-8 text-blue-600" />,
-      value: '4.8/5',
+      value: '4.7/5',
       label: 'Patient Satisfaction',
     },
   ];
 
-  const awards = [
+  const milestones = [
     {
-      icon: <Trophy className="h-12 w-12 text-yellow-500" />,
-      title: 'Healthcare Innovation Award',
-      year: '2022',
+      icon: <Trophy className="h-12 w-12 text-blue-500" />,
+      title: 'Launch of HomeDoc',
+      year: '2025',
       description:
-        'Recognized for pioneering home healthcare services and telemedicine solutions.',
+        'Successfully launched our home healthcare service in Dhaka with our initial team of medical professionals.',
     },
     {
-      icon: <Award className="h-12 w-12 text-yellow-500" />,
-      title: 'Excellence in Patient Care',
-      year: '2021',
+      icon: <Award className="h-12 w-12 text-blue-500" />,
+      title: 'First 50 Patients',
+      year: '2025',
       description:
-        'Awarded for maintaining the highest standards of medical care and patient satisfaction.',
+        'Reached our first milestone of serving 50 patients with quality healthcare in the comfort of their homes.',
     },
     {
-      icon: <Star className="h-12 w-12 text-yellow-500" />,
-      title: 'Best Healthcare Startup',
-      year: '2020',
+      icon: <Star className="h-12 w-12 text-blue-500" />,
+      title: 'Digital Platform Release',
+      year: '2025',
       description:
-        'Named the most promising healthcare startup for our innovative approach to medical service delivery.',
+        'Launched our mobile app and website to make booking home doctor visits easier and more accessible.',
     },
   ];
 
@@ -53,10 +53,10 @@ export default function Achievements() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            Our Achievements
+            Our Journey So Far
           </h2>
           <p className="text-xl text-gray-600">
-            Milestones that mark our journey in transforming healthcare delivery
+            Key milestones in our first year of transforming healthcare delivery
           </p>
         </div>
 
@@ -76,16 +76,18 @@ export default function Achievements() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {awards.map((award) => (
+          {milestones.map((milestone) => (
             <div
-              key={award.title}
+              key={milestone.title}
               className="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow"
             >
-              <div className="flex justify-center mb-4">{award.icon}</div>
+              <div className="flex justify-center mb-4">{milestone.icon}</div>
               <div className="text-center">
-                <h3 className="text-xl font-bold mb-1">{award.title}</h3>
-                <p className="text-blue-600 font-medium mb-3">{award.year}</p>
-                <p className="text-gray-700">{award.description}</p>
+                <h3 className="text-xl font-bold mb-1">{milestone.title}</h3>
+                <p className="text-blue-600 font-medium mb-3">
+                  {milestone.year}
+                </p>
+                <p className="text-gray-700">{milestone.description}</p>
               </div>
             </div>
           ))}

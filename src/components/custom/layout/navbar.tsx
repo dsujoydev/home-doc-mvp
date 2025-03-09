@@ -1,5 +1,6 @@
 'use client';
 
+import HomeDocIcon from '@/assets/HomeDoc_Dhaka_Logo.svg';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -9,6 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/hooks/use-auth';
 import { Heart, LogOut, Menu, Stethoscope, User, UserPlus } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export function Navbar() {
@@ -19,8 +21,10 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
-            <Heart className="h-6 w-6 text-blue-600" />
-            <span className="text-xl font-bold text-gray-900">HomeDoc</span>
+            <Image src={HomeDocIcon} alt="homedocicon" width="40" />
+            <span className="text-xl font-bold text-gray-900">
+              Home Doc Dhaka
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -31,12 +35,12 @@ export function Navbar() {
             >
               Find Doctor
             </Link>
-            <Link
+            {/* <Link
               href="/services"
               className="text-gray-600 hover:text-gray-900"
             >
               Services
-            </Link>
+            </Link> */}
             <Link href="/about" className="text-gray-600 hover:text-gray-900">
               About
             </Link>
@@ -100,9 +104,13 @@ export function Navbar() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
-                <DropdownMenuItem>Find Doctor</DropdownMenuItem>
-                <DropdownMenuItem>Services</DropdownMenuItem>
-                <DropdownMenuItem>About</DropdownMenuItem>
+                <Link href="/find-doctor">
+                  <DropdownMenuItem>Find Doctor</DropdownMenuItem>
+                </Link>
+                {/* <DropdownMenuItem>Services</DropdownMenuItem> */}
+                <Link href="/about">
+                  <DropdownMenuItem>About</DropdownMenuItem>
+                </Link>
                 {user ? (
                   <DropdownMenuItem onClick={() => signOut()}>
                     <LogOut className="mr-2 h-4 w-4" />
