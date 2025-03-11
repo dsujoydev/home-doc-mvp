@@ -84,7 +84,7 @@ export default function ProfilePage() {
             <CardTitle>Personal Information</CardTitle>
             <CardDescription>Your personal and contact details</CardDescription>
           </div>
-          <EditProfileDialog profile={doctorProfile} />
+          <EditProfileDialog doctorProfile={doctorProfile || undefined} />
         </CardHeader>
         <CardContent className="grid gap-6">
           <div className="flex flex-col md:flex-row md:items-center gap-6">

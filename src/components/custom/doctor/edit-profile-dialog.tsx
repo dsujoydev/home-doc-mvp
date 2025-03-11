@@ -1,7 +1,5 @@
 'use client';
 
-import type React from 'react';
-
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -33,6 +31,7 @@ import {
 } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
+import { UploadButton } from '@/utils/uploadthing';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Pencil, Upload } from 'lucide-react';
 import { useState } from 'react';
@@ -62,74 +61,71 @@ const formSchema = z.object({
   offersOnlineConsultation: z.boolean().default(false),
   education: z.string().optional(),
   about: z.string().optional(),
-  certificateImage: z.instanceof(File).optional(),
+  certificateImage: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
 
-// Mock data for the doctor profile
-const doctorProfile = {
-  specialization: 'Cardiology',
-  subspecialization: 'Interventional Cardiology',
-  licenseNumber: 'MED12345',
-  hospital: 'City General Hospital',
-  experience: 10,
-  phone: '+1 (555) 000-0000',
-  gender: 'Male',
-  department: 'Cardiology Department',
-  consultationFee: 150,
-  homeVisitFee: 250,
-  onlineConsultationFee: 100,
-  offersHomeVisits: true,
-  offersOnlineConsultation: true,
-  education:
-    'MD from Harvard Medical School, Cardiology Fellowship at Johns Hopkins',
-  about:
-    'Dr. John Smith is a board-certified cardiologist with over 10 years of experience in treating various heart conditions. He specializes in preventive cardiology and heart failure management.',
-  certificateImage: '/placeholder.svg?height=128&width=128',
-};
+// Define the DoctorProfile interface for the props
+interface DoctorProfile {
+  id?: string;
+  user_id?: string;
+  name?: string;
+  email?: string;
+  specialization?: string;
+  subspecialization?: string;
+  licenseNumber?: string;
+  hospital?: string;
+  experience?: number;
+  phone?: string;
+  gender?: string;
+  department?: string;
+  consultationFee?: number;
+  homeVisitFee?: number;
+  onlineConsultationFee?: number;
+  offersHomeVisits?: boolean;
+  offersOnlineConsultation?: boolean;
+  education?: string;
+  about?: string;
+  certificateImage?: string;
+  qualifications?: any[];
+  availability?: any[];
+}
 
-export function EditProfileDialog({ profile }) {
+interface EditProfileDialogProps {
+  doctorProfile?: DoctorProfile;
+}
+
+export function EditProfileDialog({
+  doctorProfile = {},
+}: EditProfileDialogProps) {
   const [open, setOpen] = useState(false);
   const [certificateImagePreview, setcertificateImagePreview] = useState<
     string | null
-  >(doctorProfile.certificateImage);
+  >(doctorProfile?.certificateImage || null);
 
-  // Initialize the form
+  // Initialize the form with safe default values
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      specialization: doctorProfile.specialization,
-      subspecialization: doctorProfile.subspecialization,
-      licenseNumber: doctorProfile.licenseNumber,
-      hospital: doctorProfile.hospital,
-      experience: doctorProfile.experience,
-      phone: doctorProfile.phone,
-      gender: doctorProfile.gender,
-      department: doctorProfile.department,
-      consultationFee: doctorProfile.consultationFee,
-      homeVisitFee: doctorProfile.homeVisitFee,
-      onlineConsultationFee: doctorProfile.onlineConsultationFee,
-      offersHomeVisits: doctorProfile.offersHomeVisits,
-      offersOnlineConsultation: doctorProfile.offersOnlineConsultation,
-      education: doctorProfile.education,
-      about: doctorProfile.about,
+      specialization: doctorProfile?.specialization || '',
+      subspecialization: doctorProfile?.subspecialization || '',
+      licenseNumber: doctorProfile?.licenseNumber || '',
+      hospital: doctorProfile?.hospital || '',
+      experience: doctorProfile?.experience || 0,
+      phone: doctorProfile?.phone || '',
+      gender: doctorProfile?.gender || '',
+      department: doctorProfile?.department || '',
+      consultationFee: doctorProfile?.consultationFee || 0,
+      homeVisitFee: doctorProfile?.homeVisitFee || 0,
+      onlineConsultationFee: doctorProfile?.onlineConsultationFee || 0,
+      offersHomeVisits: doctorProfile?.offersHomeVisits || false,
+      offersOnlineConsultation:
+        doctorProfile?.offersOnlineConsultation || false,
+      education: doctorProfile?.education || '',
+      about: doctorProfile?.about || '',
     },
   });
-
-  const handlecertificateImageChange = (
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      form.setValue('certificateImage', file);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setcertificateImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
 
   const onSubmit = (data: FormValues) => {
     console.log('Form submitted:', data);
@@ -175,13 +171,13 @@ export function EditProfileDialog({ profile }) {
                       className="absolute bottom-0 right-0 bg-primary text-primary-foreground rounded-full p-1 cursor-pointer"
                     >
                       <Pencil className="h-4 w-4" />
-                      <input
+                      {/* <input
                         id="profile-image"
                         type="file"
                         accept="image/*"
                         className="sr-only"
                         onChange={handlecertificateImageChange}
-                      />
+                      /> */}
                     </label>
                   </div>
                   <p className="text-sm text-muted-foreground mt-2">
@@ -492,20 +488,34 @@ export function EditProfileDialog({ profile }) {
                         className="flex items-center gap-2 px-4 py-2 border rounded-md cursor-pointer hover:bg-muted"
                       >
                         <Upload className="h-4 w-4" />
-                        <span>Upload Certificate</span>
+                        {/* <span>Upload Certificate</span>
                         <input
                           id="medical-certificate"
                           type="file"
                           accept=".pdf,.jpg,.jpeg,.png"
                           className="sr-only"
                           onChange={handlecertificateImageChange}
+                        /> */}
+                        <UploadButton
+                          endpoint="imageUploader"
+                          onClientUploadComplete={(res) => {
+                            // Do something with the response
+                            console.log('Files: ', res);
+                            setcertificateImagePreview(res[0]?.ufsUrl);
+                            alert('Upload Completed');
+                          }}
+                          onUploadError={(error: Error) => {
+                            // Do something with the error.
+                            alert(`ERROR! ${error.message}`);
+                          }}
                         />
                       </label>
-                      {certificateImagePreview && (
-                        <span className="text-sm text-muted-foreground">
-                          {certificateImagePreview}
-                        </span>
-                      )}
+                      {/* {certificateImagePreview && (
+                        <Image
+                          src={certificateImagePreview}
+                          alt="certificate"
+                        />
+                      )} */}
                     </div>
                     <p className="text-sm text-muted-foreground mt-2">
                       Upload your medical license or certification (PDF, JPG,
