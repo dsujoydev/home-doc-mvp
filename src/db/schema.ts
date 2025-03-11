@@ -27,7 +27,7 @@ export const user = pgTable('user', {
   name: text('name').notNull(),
   email: text('email').notNull().unique(),
   emailVerified: boolean('email_verified').notNull(),
-  // image: text('image'),
+  image: text('image'),
   role: roleEnum('role').notNull().default('general'),
   ...timestampFields,
 });
@@ -88,12 +88,14 @@ export const doctorProfiles = pgTable('doctor_profiles', {
   homeVisitFee: integer('home_visit_fee'),
   onlineConsultationFee: integer('online_consultation_fee'),
   offersHomeVisits: boolean('offers_home_visits').default(false),
-  offersOnlineConsultation: boolean('offers_online_consultation').default(false),
+  offersOnlineConsultation: boolean('offers_online_consultation').default(
+    false,
+  ),
   education: text('education'),
   about: text('about'),
   averageRating: numeric('average_rating').default('0'),
   totalRatings: integer('total_ratings').default(0),
-  profileImage: text('profile_image'),
+  certificateImage: text('certificate_image'),
   ...timestampFields,
 });
 

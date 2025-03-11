@@ -15,6 +15,13 @@
       "when": 1740854750098,
       "tag": "0001_damp_red_ghost",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1741637974770,
+      "tag": "0002_thin_zuras",
+      "breakpoints": true
     }
   ]
 }

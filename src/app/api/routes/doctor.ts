@@ -211,7 +211,7 @@ const selectDoctorProfile = () => {
     about: doctorProfiles.about,
     averageRating: doctorProfiles.averageRating,
     totalRatings: doctorProfiles.totalRatings,
-    profileImage: doctorProfiles.profileImage,
+    certificateImage: doctorProfiles.certificateImage,
   };
 };
 
@@ -313,7 +313,7 @@ doctorRoutes.put('/:id', async (c) => {
       offersHomeVisits: z.boolean().optional(),
       offersOnlineConsultation: z.boolean().optional(),
       about: z.string().optional(),
-      profileImage: z.string().optional(),
+      certificateImage: z.string().optional(),
       // Nested data
       qualifications: z
         .array(

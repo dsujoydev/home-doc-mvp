@@ -62,8 +62,7 @@ const formSchema = z.object({
   offersOnlineConsultation: z.boolean().default(false),
   education: z.string().optional(),
   about: z.string().optional(),
-  profileImage: z.instanceof(File).optional(),
-  medicalCertificate: z.instanceof(File).optional(),
+  certificateImage: z.instanceof(File).optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -87,17 +86,14 @@ const doctorProfile = {
     'MD from Harvard Medical School, Cardiology Fellowship at Johns Hopkins',
   about:
     'Dr. John Smith is a board-certified cardiologist with over 10 years of experience in treating various heart conditions. He specializes in preventive cardiology and heart failure management.',
-  profileImage: '/placeholder.svg?height=128&width=128',
+  certificateImage: '/placeholder.svg?height=128&width=128',
 };
 
 export function EditProfileDialog() {
   const [open, setOpen] = useState(false);
-  const [profileImagePreview, setProfileImagePreview] = useState<string | null>(
-    doctorProfile.profileImage,
-  );
-  const [certificateFileName, setCertificateFileName] = useState<string | null>(
-    null,
-  );
+  const [certificateImagePreview, setcertificateImagePreview] = useState<
+    string | null
+  >(doctorProfile.certificateImage);
 
   // Initialize the form
   const form = useForm<FormValues>({
@@ -121,27 +117,17 @@ export function EditProfileDialog() {
     },
   });
 
-  const handleProfileImageChange = (
+  const handlecertificateImageChange = (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const file = event.target.files?.[0];
     if (file) {
-      form.setValue('profileImage', file);
+      form.setValue('certificateImage', file);
       const reader = new FileReader();
       reader.onloadend = () => {
-        setProfileImagePreview(reader.result as string);
+        setcertificateImagePreview(reader.result as string);
       };
       reader.readAsDataURL(file);
-    }
-  };
-
-  const handleCertificateChange = (
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      form.setValue('medicalCertificate', file);
-      setCertificateFileName(file.name);
     }
   };
 
@@ -181,7 +167,7 @@ export function EditProfileDialog() {
                 <div className="flex flex-col items-center mb-6">
                   <div className="relative">
                     <Avatar className="h-24 w-24">
-                      <AvatarImage src={profileImagePreview || ''} />
+                      <AvatarImage src={certificateImagePreview || ''} />
                       <AvatarFallback>DR</AvatarFallback>
                     </Avatar>
                     <label
@@ -194,7 +180,7 @@ export function EditProfileDialog() {
                         type="file"
                         accept="image/*"
                         className="sr-only"
-                        onChange={handleProfileImageChange}
+                        onChange={handlecertificateImageChange}
                       />
                     </label>
                   </div>
@@ -512,12 +498,12 @@ export function EditProfileDialog() {
                           type="file"
                           accept=".pdf,.jpg,.jpeg,.png"
                           className="sr-only"
-                          onChange={handleCertificateChange}
+                          onChange={handlecertificateImageChange}
                         />
                       </label>
-                      {certificateFileName && (
+                      {certificateImagePreview && (
                         <span className="text-sm text-muted-foreground">
-                          {certificateFileName}
+                          {certificateImagePreview}
                         </span>
                       )}
                     </div>

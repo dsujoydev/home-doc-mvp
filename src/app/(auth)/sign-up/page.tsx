@@ -67,15 +67,37 @@ export default function SignUp() {
   };
 
   const handleGoogleSignUp = async () => {
-    // setGooglePending(true);
-    // try {
-    //   await authClient.signUp.oauth('google');
-    // } catch (error) {
-    //   toast.error('Failed to sign up with Google. Please try again.');
-    //   console.error('Google sign up error:', error);
-    // } finally {
-    //   setGooglePending(false);
-    // }
+    await authClient.signIn.social(
+      {
+        provider: 'google',
+      },
+      {
+        onRequest: () => {
+          setPending(true);
+        },
+        onSuccess: async () => {
+          const { data: session } = await authClient.getSession();
+          if (session?.user?.role) {
+            const roleRoute =
+              {
+                doctor: '/doctor/dashboard',
+                admin: '/admin/dashboard',
+                caregiver: '/caregiver/dashboard',
+                general: '/',
+              }[session.user.role] || '/';
+
+            router.push(roleRoute);
+            router.refresh();
+            toast.success('Your account has been created.');
+          }
+        },
+        onError: (ctx) => {
+          console.log('error', ctx);
+          toast.error(ctx.error.message ?? 'Something went wrong.');
+        },
+      },
+    );
+    setPending(false);
   };
 
   return (
