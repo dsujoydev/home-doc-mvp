@@ -89,7 +89,7 @@ const doctorProfile = {
   certificateImage: '/placeholder.svg?height=128&width=128',
 };
 
-export function EditProfileDialog() {
+export function EditProfileDialog({ profile }) {
   const [open, setOpen] = useState(false);
   const [certificateImagePreview, setcertificateImagePreview] = useState<
     string | null

@@ -194,6 +194,7 @@ doctorRoutes.post('/signup', async (c) => {
 const selectDoctorProfile = () => {
   return {
     id: doctorProfiles.id,
+    user_id: doctorProfiles.userId,
     name: user.name,
     email: user.email,
     specialization: doctorProfiles.specialization,
