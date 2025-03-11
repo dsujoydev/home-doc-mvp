@@ -127,10 +127,49 @@ export function EditProfileDialog({
     },
   });
 
-  const onSubmit = (data: FormValues) => {
-    console.log('Form submitted:', data);
-    // Here you would typically send the data to your backend
-    setOpen(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const onSubmit = async (data: FormValues) => {
+    if (!doctorProfile?.id) {
+      console.error('Doctor ID is missing');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      // Create the payload with certificate image if available
+      const payload = {
+        ...data,
+        certificateImage: certificateImagePreview,
+      };
+
+      console.log('Submitting data:', payload);
+
+      // Make the PUT request to update the doctor profile
+      const response = await fetch(`/api/doctor/${doctorProfile.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Failed to update profile: ${response.statusText}`);
+      }
+
+      const result = await response.json();
+      console.log('Profile updated successfully:', result);
+
+      // Close the dialog after successful update
+      setOpen(false);
+    } catch (error) {
+      console.error('Error updating doctor profile:', error);
+      // You could add toast notification here for error feedback
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -531,10 +570,13 @@ export function EditProfileDialog({
                 type="button"
                 variant="outline"
                 onClick={() => setOpen(false)}
+                disabled={isSubmitting}
               >
                 Cancel
               </Button>
-              <Button type="submit">Save Changes</Button>
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? 'Saving...' : 'Save Changes'}
+              </Button>
             </DialogFooter>
           </form>
         </Form>
