@@ -6,6 +6,12 @@ import OurStory from '@/components/custom/about/our-story';
 import OurTeam from '@/components/custom/about/our-team';
 import OurValues from '@/components/custom/about/our-values';
 import Testimonials from '@/components/custom/home/testimonials';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'About',
+  description: 'Your trusted healthcare service at your doorstep',
+};
 
 export default function AboutPage() {
   return (
