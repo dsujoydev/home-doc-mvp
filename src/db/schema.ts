@@ -9,13 +9,8 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 
-export const roleEnum = pgEnum('role', [
-  'general',
-  'admin',
-  'superadmin',
-  'doctor',
-  'caregiver',
-]);
+// Simplified role system - only 2 roles
+export const roleEnum = pgEnum('role', ['user', 'doctor']);
 
 export const timestampFields = {
   createdAt: timestamp('created_at').notNull(),
@@ -28,7 +23,7 @@ export const user = pgTable('user', {
   email: text('email').notNull().unique(),
   emailVerified: boolean('email_verified').notNull(),
   image: text('image'),
-  role: roleEnum('role').notNull().default('general'),
+  role: roleEnum('role').notNull().default('user'),
   ...timestampFields,
 });
 
@@ -58,7 +53,6 @@ export const account = pgTable('account', {
   refreshTokenExpiresAt: timestamp('refresh_token_expires_at'),
   scope: text('scope'),
   password: text('password'),
-  // role: roleEnum('role').notNull().default('general'),
   ...timestampFields,
 });
 
@@ -80,17 +74,8 @@ export const doctorProfiles = pgTable('doctor_profiles', {
   hospital: text('hospital').notNull(),
   experience: integer('experience').notNull().default(0),
   phone: text('phone').notNull(),
-  // New optional fields
-  subspecialization: text('subspecialization'),
-  gender: text('gender'),
-  department: text('department'),
+  // Simplified fields - removed multiple service types
   consultationFee: integer('consultation_fee').default(0),
-  homeVisitFee: integer('home_visit_fee'),
-  onlineConsultationFee: integer('online_consultation_fee'),
-  offersHomeVisits: boolean('offers_home_visits').default(false),
-  offersOnlineConsultation: boolean('offers_online_consultation').default(
-    false,
-  ),
   education: text('education'),
   about: text('about'),
   averageRating: numeric('average_rating').default('0'),
@@ -99,7 +84,7 @@ export const doctorProfiles = pgTable('doctor_profiles', {
   ...timestampFields,
 });
 
-// Table for doctor availability
+// Simplified availability - removed complex scheduling
 export const doctorAvailability = pgTable('doctor_availability', {
   id: uuid('id').defaultRandom().primaryKey(),
   doctorId: uuid('doctor_id')
@@ -109,11 +94,9 @@ export const doctorAvailability = pgTable('doctor_availability', {
   startTime: text('start_time').notNull(), // '09:00'
   endTime: text('end_time').notNull(), // '17:00'
   isAvailable: boolean('is_available').default(true),
-  maxAppointments: integer('max_appointments').default(10),
   ...timestampFields,
 });
 
-// Table for doctor qualifications
 export const doctorQualifications = pgTable('doctor_qualifications', {
   id: uuid('id').defaultRandom().primaryKey(),
   doctorId: uuid('doctor_id')
@@ -122,6 +105,22 @@ export const doctorQualifications = pgTable('doctor_qualifications', {
   degree: text('degree').notNull(),
   institution: text('institution').notNull(),
   year: integer('year'),
+  ...timestampFields,
+});
+
+// New table for appointments
+export const appointments = pgTable('appointments', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  patientId: text('patient_id')
+    .references(() => user.id, { onDelete: 'cascade' })
+    .notNull(),
+  doctorId: uuid('doctor_id')
+    .references(() => doctorProfiles.id, { onDelete: 'cascade' })
+    .notNull(),
+  appointmentDate: timestamp('appointment_date').notNull(),
+  appointmentTime: text('appointment_time').notNull(), // '14:30'
+  status: text('status').notNull().default('pending'), // 'pending', 'confirmed', 'cancelled', 'completed'
+  notes: text('notes'),
   ...timestampFields,
 });
 

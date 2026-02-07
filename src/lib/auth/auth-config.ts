@@ -12,12 +12,10 @@ import { sendEmail } from '@/actions/send-email';
 // plugins
 import { admin, openAPI } from 'better-auth/plugins';
 
+// Simplified roles
 export enum ROLES {
-  USER = 'general',
-  ADMIN = 'admin',
-  SUPERADMIN = 'superadmin',
+  USER = 'user',
   DOCTOR = 'doctor',
-  CAREGIVER = 'caregiver',
 }
 
 export const auth = betterAuth({
@@ -48,7 +46,7 @@ export const auth = betterAuth({
   plugins: [
     admin({
       defaultRole: ROLES.USER,
-      adminRole: ROLES.ADMIN,
+      adminRole: ROLES.DOCTOR, // Simplified admin role
       impersonationSessionDuration: 60 * 60 * 24 * 7,
     }),
     openAPI(),

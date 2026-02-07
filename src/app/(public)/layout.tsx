@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     title: 'Home Doc Dhaka',
     description: 'Your trusted healthcare service at your doorstep',
   },
+
   metadataBase: new URL('https://home-doc-mvp.vercel.app/'),
   openGraph: {
     type: 'website',
